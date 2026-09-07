@@ -113,6 +113,9 @@ export default function SiteHeader({
         >
           <a href="#top" style={{ display: "flex", alignItems: "center" }}>
             <img
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               src={content.logo.src}
               alt={content.logo.alt}
               // Smaller than the export's 62px, on request — and it also buys

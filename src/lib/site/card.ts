@@ -36,15 +36,15 @@ export type CardContent = {
 };
 
 const PLATINUM: SiteImage = {
-  src: "/site/card-platinum-sm.png",
+  src: "/site/card-platinum-sm.webp",
   alt: "SPay Visa Platinum virtual card",
 };
 const SIGNATURE: SiteImage = {
-  src: "/site/card-signature-sm.png",
+  src: "/site/card-signature-sm.webp",
   alt: "SPay Visa Signature virtual card",
 };
 const INFINITE: SiteImage = {
-  src: "/site/card-infinite-sm.png",
+  src: "/site/card-infinite-sm.webp",
   alt: "SPay Visa Infinite virtual card",
 };
 
@@ -125,7 +125,7 @@ export const CARD_DEFAULTS: CardContent = {
     ],
     // Not orderable yet, so the CTA is a label rather than a link.
     cta: { label: "Coming soon", href: "" },
-    image: { src: "/site/card-physical-sm.png", alt: "SPay teal physical Visa card" },
+    image: { src: "/site/card-physical-sm.webp", alt: "SPay teal physical Visa card" },
   },
 };
 

@@ -119,6 +119,8 @@ export default function Wallet({ content }: { content: HomeContent["wallet"] }) 
         >
           <img
             data-r="bleed"
+            loading="lazy"
+            decoding="async"
             src={content.image.src}
             alt={content.image.alt}
             style={{ width: "118%", maxWidth: "none", display: "block" }}

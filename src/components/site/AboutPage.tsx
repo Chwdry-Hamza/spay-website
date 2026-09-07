@@ -150,6 +150,9 @@ export default function AboutPage({ initialContent }: { initialContent: AboutCon
           >
             <img
               data-r="bleed"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               src={c.hero.image.src}
               alt={c.hero.image.alt}
               style={{
@@ -179,6 +182,8 @@ export default function AboutPage({ initialContent }: { initialContent: AboutCon
           <div data-reveal="left" style={{ minWidth: "0" }} data-cms-type="image" data-cms-field="about.borderless.image.src">
             <img
               data-r="bleed"
+              loading="lazy"
+              decoding="async"
               src={c.borderless.image.src}
               alt={c.borderless.image.alt}
               style={{
@@ -255,6 +260,8 @@ export default function AboutPage({ initialContent }: { initialContent: AboutCon
           data-cms-field="about.stablecoin.image.src"
         >
           <img
+            loading="lazy"
+            decoding="async"
             src={c.stablecoin.image.src}
             alt={c.stablecoin.image.alt}
             style={{ width: "100%", maxWidth: "860px", display: "block", margin: "0 auto" }}

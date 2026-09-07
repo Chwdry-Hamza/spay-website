@@ -12,14 +12,14 @@ export const UR_ABOUT: AboutContent = {
     appStore: { eyebrow: "ڈاؤن لوڈ کریں", name: "App Store", href: APP_STORE_URL },
     playStore: { eyebrow: "حاصل کریں", name: "Google Play", href: PLAY_STORE_URL },
     image: {
-      src: "/site/about-hero-woman-card.png",
+      src: "/site/about-hero-woman-card.webp",
       alt: "ایک خاتون SPay ایپ استعمال کرتے ہوئے SPay کا Visa کارڈ تھامے ہوئے",
     },
   },
 
   borderless: {
     image: {
-      src: "/site/borderless-banking.png",
+      src: "/site/borderless-banking.webp",
       alt: "ادائیگی کے راستوں سے گھرا ہوا کرۂ ارض",
     },
     title: "بغیر سرحد بینکاری کا نیا معیار",
@@ -36,7 +36,7 @@ export const UR_ABOUT: AboutContent = {
       "آپ کا SPay بیلنس USDT اور USDC میں رکھا جاتا ہے — یہ اسٹیبل کوائنز امریکی ڈالر سے منسلک ہیں، اس لیے 1 USDT یا 1 USDC ہمیشہ 1 ڈالر کے برابر رہنے کی کوشش کرتا ہے۔ یعنی آپ کو دونوں کا فائدہ ملتا ہے: بلاک چین ادائیگیوں کی رفتار، کم لاگت اور بغیر سرحد رسائی، مگر Bitcoin جیسے سکوں کے شدید اتار چڑھاؤ کے بغیر۔",
       "آپ کا پیسہ خرچ کرتے وقت اُتنا ہی قیمتی ہوتا ہے جتنا وصول کرتے وقت تھا۔ نہ چارٹ دیکھنے کی ضرورت، نہ مارکیٹ کا وقت تاڑنے کی — بس ڈیجیٹل ڈالر جو سیکنڈوں میں منتقل ہوتے ہیں، سرحدوں کے پار کام کرتے ہیں، اور آپ کے SPay کارڈ پر کسی بھی وقت خرچ کے لیے تیار رہتے ہیں۔",
     ],
-    image: { src: "/site/stablecoin-balance.png", alt: "سنہری اسٹیبل کوائن کی ٹکیاں" },
+    image: { src: "/site/stablecoin-balance.webp", alt: "سنہری اسٹیبل کوائن کی ٹکیاں" },
   },
 
   marquee: { label: "آج ہی اپنا کارڈ لیں۔" },
@@ -46,7 +46,7 @@ export const UR_ABOUT: AboutContent = {
     intro:
       "تحفظ اُس لمحے سے شروع ہوتا ہے جب آپ ایپ کھولتے ہیں اور اُس الرٹ تک جاری رہتا ہے جو نئے ڈیوائس سے سائن اِن ہونے پر آپ کو ملتا ہے۔",
     image: {
-      src: "/site/layered-security.png",
+      src: "/site/layered-security.webp",
       alt: "تہہ در تہہ اکاؤنٹ سیکیورٹی کی علامت کے طور پر ڈھال اور تالا",
     },
   },

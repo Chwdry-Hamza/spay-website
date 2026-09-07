@@ -37,11 +37,11 @@ export const DE_HOME: HomeContent = {
     lede: "Halten Sie USDT, USDC, ETH und TRX auf Tron und Ethereum. Ihr Krypto speist eine virtuelle USD-Visa-Karte, die Sie in der App erstellen und noch am selben Tag ausgeben können — überall dort, wo Visa akzeptiert wird.",
     primary: { label: "SPay-App holen", href: APP_STORE_URL },
     secondary: { label: "Kartentarife vergleichen", href: "#plans" },
-    image: { src: "/site/spay-hero-card.png", alt: "SPay Visa-Karte" },
+    image: { src: "/site/spay-hero-card.webp", alt: "SPay Visa-Karte" },
   },
 
   features: {
-    image: { src: "/site/spay-phone-hand.png", alt: "Willkommensbildschirm der SPay-App" },
+    image: { src: "/site/spay-phone-hand.webp", alt: "Willkommensbildschirm der SPay-App" },
     title: "So funktioniert SPay",
     steps: [
       {
@@ -72,7 +72,7 @@ export const DE_HOME: HomeContent = {
     lede: "Jedes Konto startet mit Wallets für die gängigsten Stablecoins und Coins auf zwei Netzwerken — jedes mit eigener Adresse, eigenem Guthaben und aktuellem USD-Wert.",
     tokens: ["USDT", "USDC", "ETH", "TRX", "Ethereum · Tron"],
     image: {
-      src: "/site/spay-wallet-networks-v4.png",
+      src: "/site/spay-wallet-networks-v4.webp",
       alt: "SPay Multi-Währungs-Wallet auf Ethereum und Tron",
     },
     tiles: [
@@ -86,7 +86,7 @@ export const DE_HOME: HomeContent = {
   virtualCard: {
     title: "Sofort eine virtuelle Visa-Karte",
     lede: "Erstellen Sie eine virtuelle Visa-Karte direkt in der App und geben Sie sofort Geld aus. Laden Sie sie aus Ihrem USDC-Guthaben auf und zahlen Sie in Dollar, wo immer Visa akzeptiert wird — online, im Geschäft und in Ihrer mobilen Wallet.",
-    image: { src: "/site/spay-visa-cards.png", alt: "Virtuelle SPay Visa-Karten" },
+    image: { src: "/site/spay-visa-cards.webp", alt: "Virtuelle SPay Visa-Karten" },
   },
 
   plans: {
@@ -125,7 +125,7 @@ export const DE_HOME: HomeContent = {
   send: {
     title: "Geld an jede SPay-Nutzerin und jeden SPay-Nutzer senden",
     lede: "Senden Sie Freunden und Familie auf SPay in Sekunden Geld. Es landet direkt auf ihrer Karte und ist sofort ausgabebereit.",
-    image: { src: "/site/spay-send-money.png", alt: "Geld an eine andere SPay-Person senden" },
+    image: { src: "/site/spay-send-money.webp", alt: "Geld an eine andere SPay-Person senden" },
     steps: [
       {
         n: "01",
@@ -161,11 +161,11 @@ export const DE_HOME: HomeContent = {
         body: "Empfehlen Sie einen Freund und verdienen Sie bei jedem Meilenstein, den er erreicht — mit nachvollziehbarem Fortschritt.",
       },
     ],
-    image: { src: "/site/spay-rewards-points-phone.png", alt: "Punkteübersicht in der SPay-App" },
+    image: { src: "/site/spay-rewards-points-phone.webp", alt: "Punkteübersicht in der SPay-App" },
   },
 
   personalise: {
-    image: { src: "/site/spay-settings-phone.png", alt: "Einstellungen der SPay-App auf einem Smartphone" },
+    image: { src: "/site/spay-settings-phone.webp", alt: "Einstellungen der SPay-App auf einem Smartphone" },
     title: "Persönlich, lokalisiert, einfach zu bedienen",
     lede: "SPay passt sich Ihrer Sprache, Ihrem Erscheinungsbild und Ihrer Währung an — Hilfe ist immer nur ein Tippen entfernt.",
     languages: [

@@ -12,14 +12,14 @@ export const FR_ABOUT: AboutContent = {
     appStore: { eyebrow: "Télécharger dans l’", name: "App Store", href: APP_STORE_URL },
     playStore: { eyebrow: "Disponible sur", name: "Google Play", href: PLAY_STORE_URL },
     image: {
-      src: "/site/about-hero-woman-card.png",
+      src: "/site/about-hero-woman-card.webp",
       alt: "Femme tenant une carte Visa SPay tout en utilisant l’app SPay",
     },
   },
 
   borderless: {
     image: {
-      src: "/site/borderless-banking.png",
+      src: "/site/borderless-banking.webp",
       alt: "Globe terrestre entouré de trajets de paiement",
     },
     title: "Une nouvelle norme pour la banque sans frontières",
@@ -36,7 +36,7 @@ export const FR_ABOUT: AboutContent = {
       "Votre solde SPay est conservé en USDT et en USDC — des stablecoins indexés sur le dollar américain, de sorte que 1 USDT ou 1 USDC vise à toujours valoir 1 dollar. Vous profitez ainsi du meilleur des deux mondes : la rapidité, le faible coût et la portée sans frontières des paiements sur blockchain, sans les fortes variations de prix de cryptos comme le Bitcoin.",
       "Votre argent vaut la même chose au moment où vous le dépensez qu’au moment où vous l’avez reçu. Pas de courbes à surveiller, pas de marché à anticiper — juste des dollars numériques qui circulent en quelques secondes, franchissent les frontières et sont prêts à être dépensés sur votre carte SPay à tout moment.",
     ],
-    image: { src: "/site/stablecoin-balance.png", alt: "Jetons dorés représentant des stablecoins" },
+    image: { src: "/site/stablecoin-balance.webp", alt: "Jetons dorés représentant des stablecoins" },
   },
 
   marquee: { label: "Obtenez la vôtre dès aujourd’hui." },
@@ -46,7 +46,7 @@ export const FR_ABOUT: AboutContent = {
     intro:
       "La protection s’étend du moment où vous déverrouillez l’app jusqu’à l’alerte que vous recevez lorsqu’un nouvel appareil se connecte.",
     image: {
-      src: "/site/layered-security.png",
+      src: "/site/layered-security.webp",
       alt: "Bouclier et cadenas symbolisant la sécurité en couches du compte",
     },
   },

@@ -10,15 +10,15 @@ import type { SiteImage } from "@/lib/site/merge";
 import { APP_STORE_URL } from "@/lib/appStore";
 
 const PLATINUM: SiteImage = {
-  src: "/site/card-platinum-sm.png",
+  src: "/site/card-platinum-sm.webp",
   alt: "SPay Visa Platinum ورچوئل کارڈ",
 };
 const SIGNATURE: SiteImage = {
-  src: "/site/card-signature-sm.png",
+  src: "/site/card-signature-sm.webp",
   alt: "SPay Visa Signature ورچوئل کارڈ",
 };
 const INFINITE: SiteImage = {
-  src: "/site/card-infinite-sm.png",
+  src: "/site/card-infinite-sm.webp",
   alt: "SPay Visa Infinite ورچوئل کارڈ",
 };
 
@@ -101,6 +101,6 @@ export const UR_CARD: CardContent = {
     ],
     // Not orderable yet, so the CTA is a label rather than a link.
     cta: { label: "جلد آ رہا ہے", href: "" },
-    image: { src: "/site/card-physical-sm.png", alt: "SPay کا فیروزی فزیکل Visa کارڈ" },
+    image: { src: "/site/card-physical-sm.webp", alt: "SPay کا فیروزی فزیکل Visa کارڈ" },
   },
 };

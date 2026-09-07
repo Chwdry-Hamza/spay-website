@@ -65,6 +65,8 @@ export default function Personalise({ content }: { content: HomeContent["persona
           style={{ minWidth: "0", display: "flex", justifyContent: "center" }}
         >
           <img
+            loading="lazy"
+            decoding="async"
             src={content.image.src}
             alt={content.image.alt}
             style={{ width: "100%", maxWidth: "640px", display: "block" }}

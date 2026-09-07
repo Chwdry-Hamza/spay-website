@@ -9,15 +9,15 @@ import { APP_STORE_URL } from "@/lib/appStore";
 import type { SiteImage } from "@/lib/site/merge";
 
 const PLATINUM: SiteImage = {
-  src: "/site/card-platinum-sm.png",
+  src: "/site/card-platinum-sm.webp",
   alt: "بطاقة SPay Visa Platinum الافتراضية",
 };
 const SIGNATURE: SiteImage = {
-  src: "/site/card-signature-sm.png",
+  src: "/site/card-signature-sm.webp",
   alt: "بطاقة SPay Visa Signature الافتراضية",
 };
 const INFINITE: SiteImage = {
-  src: "/site/card-infinite-sm.png",
+  src: "/site/card-infinite-sm.webp",
   alt: "بطاقة SPay Visa Infinite الافتراضية",
 };
 
@@ -97,6 +97,6 @@ export const AR_CARD: CardContent = {
       "تُشحن إلى عنوانك — فعّلها عند الاستلام",
     ],
     cta: { label: "قريبًا", href: "" },
-    image: { src: "/site/card-physical-sm.png", alt: "بطاقة Visa البلاستيكية الفيروزية من SPay" },
+    image: { src: "/site/card-physical-sm.webp", alt: "بطاقة Visa البلاستيكية الفيروزية من SPay" },
   },
 };

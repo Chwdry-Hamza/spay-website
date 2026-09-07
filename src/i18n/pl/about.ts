@@ -12,14 +12,14 @@ export const PL_ABOUT: AboutContent = {
     appStore: { eyebrow: "Pobierz z", name: "App Store", href: APP_STORE_URL },
     playStore: { eyebrow: "Pobierz z", name: "Google Play", href: PLAY_STORE_URL },
     image: {
-      src: "/site/about-hero-woman-card.png",
+      src: "/site/about-hero-woman-card.webp",
       alt: "Kobieta trzymająca kartę Visa SPay podczas korzystania z aplikacji SPay",
     },
   },
 
   borderless: {
     image: {
-      src: "/site/borderless-banking.png",
+      src: "/site/borderless-banking.webp",
       alt: "Kula ziemska z orbitującymi ścieżkami płatności",
     },
     title: "Nowy standard bankowości bez granic",
@@ -36,7 +36,7 @@ export const PL_ABOUT: AboutContent = {
       "Saldo w SPay trzymane jest w USDT i USDC — stablecoinach powiązanych z dolarem amerykańskim, więc 1 USDT lub 1 USDC zawsze ma być warte 1 dolara. Dzięki temu masz to, co najlepsze z obu światów: szybkość, niski koszt i brak granic w płatnościach blockchainowych, bez gwałtownych wahań kursu monet takich jak Bitcoin.",
       "Twoje pieniądze są warte tyle samo, gdy je wydajesz, co wtedy, gdy je otrzymałeś. Bez śledzenia wykresów i wyczekiwania na dobry moment — po prostu cyfrowe dolary, które przemieszczają się w sekundy, działają ponad granicami i w każdej chwili są gotowe do wydania kartą SPay.",
     ],
-    image: { src: "/site/stablecoin-balance.png", alt: "Złote krążki stablecoinów" },
+    image: { src: "/site/stablecoin-balance.webp", alt: "Złote krążki stablecoinów" },
   },
 
   marquee: { label: "Odbierz swoją już dziś." },
@@ -46,7 +46,7 @@ export const PL_ABOUT: AboutContent = {
     intro:
       "Ochrona działa od chwili odblokowania aplikacji aż po powiadomienie, które dostajesz, gdy zaloguje się nowe urządzenie.",
     image: {
-      src: "/site/layered-security.png",
+      src: "/site/layered-security.webp",
       alt: "Tarcza i kłódka jako symbol warstwowego bezpieczeństwa konta",
     },
   },

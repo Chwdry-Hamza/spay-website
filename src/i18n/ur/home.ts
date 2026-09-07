@@ -45,11 +45,11 @@ export const UR_HOME: HomeContent = {
     // from the right, which points into the text once the layout flips. Only
     // the hand is mirrored — flipping the whole image would reverse "SPay"
     // and "VISA" on the card.
-    image: { src: "/site/spay-hero-card-rtl.png", alt: "SPay کا Visa کارڈ" },
+    image: { src: "/site/spay-hero-card-rtl.webp", alt: "SPay کا Visa کارڈ" },
   },
 
   features: {
-    image: { src: "/site/spay-phone-hand.png", alt: "SPay ایپ کی خوش آمدید اسکرین" },
+    image: { src: "/site/spay-phone-hand.webp", alt: "SPay ایپ کی خوش آمدید اسکرین" },
     title: "SPay کیسے کام کرتا ہے",
     steps: [
       {
@@ -80,7 +80,7 @@ export const UR_HOME: HomeContent = {
     lede: "ہر اکاؤنٹ دو نیٹ ورکس پر سب سے زیادہ استعمال ہونے والے اسٹیبل کوائنز اور کوائنز کے والٹس کے ساتھ کھلتا ہے — ہر ایک کا اپنا ایڈریس، بیلنس اور لائیو ڈالر ویلیو۔",
     tokens: ["USDT", "USDC", "ETH", "TRX", "Ethereum · Tron"],
     image: {
-      src: "/site/spay-wallet-networks-v4.png",
+      src: "/site/spay-wallet-networks-v4.webp",
       alt: "Ethereum اور Tron پر SPay کا کئی کرنسیوں والا والٹ",
     },
     tiles: [
@@ -94,7 +94,7 @@ export const UR_HOME: HomeContent = {
   virtualCard: {
     title: "فوری ورچوئل Visa کارڈ",
     lede: "ایپ کے اندر ورچوئل Visa کارڈ بنائیں اور فوراً خرچ کرنا شروع کریں۔ اسے اپنے USDC بیلنس سے ٹاپ اپ کریں اور جہاں کہیں Visa قبول ہو وہاں ڈالر میں ادائیگی کریں — آن لائن، دکانوں میں اور اپنے موبائل والٹ میں۔",
-    image: { src: "/site/spay-visa-cards.png", alt: "SPay کے ورچوئل Visa کارڈز" },
+    image: { src: "/site/spay-visa-cards.webp", alt: "SPay کے ورچوئل Visa کارڈز" },
   },
 
   plans: {
@@ -133,7 +133,7 @@ export const UR_HOME: HomeContent = {
   send: {
     title: "کسی بھی SPay صارف کو رقم بھیجیں",
     lede: "SPay پر دوستوں اور اہلِ خانہ کو سیکنڈوں میں رقم بھیجیں۔ رقم سیدھی ان کے کارڈ پر پہنچتی ہے، خرچ کے لیے تیار۔",
-    image: { src: "/site/spay-send-money.png", alt: "کسی دوسرے SPay صارف کو رقم بھیجنا" },
+    image: { src: "/site/spay-send-money.webp", alt: "کسی دوسرے SPay صارف کو رقم بھیجنا" },
     steps: [
       {
         n: "01",
@@ -160,11 +160,11 @@ export const UR_HOME: HomeContent = {
       { n: "03", body: "200 پوائنٹس 1 USDC کے برابر ہیں، جو 1,000 پوائنٹس سے لچکدار مراحل میں کیش کیے جا سکتے ہیں۔" },
       { n: "04", body: "دوست کو ریفر کریں اور اس کے ہر مرحلے پر کمائیں، پیش رفت آپ خود دیکھ سکتے ہیں۔" },
     ],
-    image: { src: "/site/spay-rewards-points-phone.png", alt: "SPay ایپ کی انعامی پوائنٹس اسکرین" },
+    image: { src: "/site/spay-rewards-points-phone.webp", alt: "SPay ایپ کی انعامی پوائنٹس اسکرین" },
   },
 
   personalise: {
-    image: { src: "/site/spay-settings-phone.png", alt: "فون پر SPay ایپ کی سیٹنگز اسکرین" },
+    image: { src: "/site/spay-settings-phone.webp", alt: "فون پر SPay ایپ کی سیٹنگز اسکرین" },
     title: "ذاتی، مقامی اور استعمال میں آسان",
     lede: "SPay آپ کی زبان، آپ کے انداز اور آپ کی کرنسی کے مطابق ڈھل جاتی ہے — اور مدد ہمیشہ ایک ٹیپ کی دوری پر۔",
     languages: [

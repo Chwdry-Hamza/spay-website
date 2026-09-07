@@ -42,14 +42,14 @@ export const ABOUT_DEFAULTS: AboutContent = {
     appStore: { eyebrow: "Download on the", name: "App Store", href: APP_STORE_URL },
     playStore: { eyebrow: "Get it on", name: "Google Play", href: PLAY_STORE_URL },
     image: {
-      src: "/site/about-hero-woman-card.png",
+      src: "/site/about-hero-woman-card.webp",
       alt: "Woman holding an SPay Visa card while using the SPay app",
     },
   },
 
   borderless: {
     image: {
-      src: "/site/borderless-banking.png",
+      src: "/site/borderless-banking.webp",
       alt: "Globe with orbiting payment paths",
     },
     title: "A New Standard in Borderless Banking",
@@ -66,7 +66,7 @@ export const ABOUT_DEFAULTS: AboutContent = {
       "Your SPay balance is held in USDT and USDC — stablecoins that are pegged to the US dollar, so 1 USDT or 1 USDC always aims to stay worth 1 dollar. That means you get the best of both worlds: the speed, low cost, and borderless reach of blockchain payments, without the wild price swings of coins like Bitcoin.",
       "Your money is worth the same when you spend it as when you received it. No watching charts, no timing the market — just digital dollars that move in seconds, work across borders, and are ready to spend on your SPay card anytime.",
     ],
-    image: { src: "/site/stablecoin-balance.png", alt: "Gold stablecoin discs" },
+    image: { src: "/site/stablecoin-balance.webp", alt: "Gold stablecoin discs" },
   },
 
   marquee: { label: "Get yours today." },
@@ -76,7 +76,7 @@ export const ABOUT_DEFAULTS: AboutContent = {
     intro:
       "Protection runs from the moment you unlock the app to the alert you get when a new device signs in.",
     image: {
-      src: "/site/layered-security.png",
+      src: "/site/layered-security.webp",
       alt: "Shield and padlock representing layered account security",
     },
   },

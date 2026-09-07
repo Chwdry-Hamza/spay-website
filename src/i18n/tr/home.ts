@@ -37,11 +37,11 @@ export const TR_HOME: HomeContent = {
     lede: "USDT, USDC, ETH ve TRX'i Tron ve Ethereum ağlarında tutun. Kriptonuz, uygulama içinde oluşturup aynı gün harcayabileceğiniz sanal bir USD Visa kartını besler — Visa'nın geçerli olduğu her yerde.",
     primary: { label: "SPay uygulamasını indir", href: APP_STORE_URL },
     secondary: { label: "Kart planlarını karşılaştır", href: "#plans" },
-    image: { src: "/site/spay-hero-card.png", alt: "SPay Visa kartı" },
+    image: { src: "/site/spay-hero-card.webp", alt: "SPay Visa kartı" },
   },
 
   features: {
-    image: { src: "/site/spay-phone-hand.png", alt: "SPay uygulamasının karşılama ekranı" },
+    image: { src: "/site/spay-phone-hand.webp", alt: "SPay uygulamasının karşılama ekranı" },
     title: "SPay nasıl çalışır",
     steps: [
       {
@@ -72,7 +72,7 @@ export const TR_HOME: HomeContent = {
     lede: "Her hesap, iki ağdaki en yaygın stablecoin ve coin'ler için cüzdanlarla açılır — her birinin kendi adresi, bakiyesi ve anlık USD değeri vardır.",
     tokens: ["USDT", "USDC", "ETH", "TRX", "Ethereum · Tron"],
     image: {
-      src: "/site/spay-wallet-networks-v4.png",
+      src: "/site/spay-wallet-networks-v4.webp",
       alt: "Ethereum ve Tron ağlarında SPay çoklu para birimli cüzdan",
     },
     tiles: [
@@ -86,7 +86,7 @@ export const TR_HOME: HomeContent = {
   virtualCard: {
     title: "Anında sanal Visa kartı",
     lede: "Uygulama içinde sanal bir Visa kartı oluşturun ve hemen harcamaya başlayın. USDC bakiyenizden yükleyin ve Visa'nın geçerli olduğu her yerde dolarla ödeyin — online, mağazada ve mobil cüzdanınızda.",
-    image: { src: "/site/spay-visa-cards.png", alt: "SPay sanal Visa kartları" },
+    image: { src: "/site/spay-visa-cards.webp", alt: "SPay sanal Visa kartları" },
   },
 
   plans: {
@@ -125,7 +125,7 @@ export const TR_HOME: HomeContent = {
   send: {
     title: "Her SPay kullanıcısına para gönder",
     lede: "SPay'deki arkadaşlarınıza ve ailenize saniyeler içinde para gönderin. Para doğrudan kartlarına geçer, harcamaya hazır.",
-    image: { src: "/site/spay-send-money.png", alt: "Başka bir SPay kullanıcısına para gönderme" },
+    image: { src: "/site/spay-send-money.webp", alt: "Başka bir SPay kullanıcısına para gönderme" },
     steps: [
       {
         n: "01",
@@ -161,11 +161,11 @@ export const TR_HOME: HomeContent = {
         body: "Bir arkadaşınızı davet edin ve ulaştığı her aşamada kazanın; ilerlemeyi takip edebilirsiniz.",
       },
     ],
-    image: { src: "/site/spay-rewards-points-phone.png", alt: "SPay uygulaması ödül puanları ekranı" },
+    image: { src: "/site/spay-rewards-points-phone.webp", alt: "SPay uygulaması ödül puanları ekranı" },
   },
 
   personalise: {
-    image: { src: "/site/spay-settings-phone.png", alt: "Telefonda SPay uygulaması ayarlar ekranı" },
+    image: { src: "/site/spay-settings-phone.webp", alt: "Telefonda SPay uygulaması ayarlar ekranı" },
     title: "Kişisel, yerelleştirilmiş, kullanımı kolay",
     lede: "SPay dilinize, görünüm tercihinize ve para biriminize uyum sağlar — yardım da bir dokunuş uzağınızda.",
     languages: [

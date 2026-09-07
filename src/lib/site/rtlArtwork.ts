@@ -26,7 +26,7 @@ import { localeDef, type Locale } from '@/i18n/locales';
  * rule, the same way links did. See localiseHrefs.ts.)
  */
 export const RTL_ARTWORK: Readonly<Record<string, string>> = {
-  '/site/spay-hero-card.png': '/site/spay-hero-card-rtl.png',
+  '/site/spay-hero-card.webp': '/site/spay-hero-card-rtl.webp',
 };
 
 /** Keys that hold an image path. */

@@ -25,7 +25,7 @@ check('hash matches the CMS for a known string',
 const EN = {
   hero: {
     title: 'Three virtual Visa cards, issued in minutes',
-    image: { src: '/site/card-platinum-sm.png', alt: 'SPay Visa Platinum virtual card' },
+    image: { src: '/site/card-platinum-sm.webp', alt: 'SPay Visa Platinum virtual card' },
     cta: { label: 'Get Platinum', href: 'https://apps.apple.com/x' },
   },
   tiers: [{ id: 'platinum', price: '$9.99', features: ['Higher spending limits'] }],
@@ -42,7 +42,7 @@ check('replaces a heading', out.hero.title === 'اردو عنوان');
 check('replaces a nested label', out.hero.cta.label === 'اردو بٹن');
 check('replaces inside an array', out.tiers[0].features[0] === 'اردو خصوصیت');
 check('leaves an href alone', out.hero.cta.href === 'https://apps.apple.com/x');
-check('leaves an image path alone', out.hero.image.src === '/site/card-platinum-sm.png');
+check('leaves an image path alone', out.hero.image.src === '/site/card-platinum-sm.webp');
 check('leaves an anchor id alone', out.tiers[0].id === 'platinum');
 check('leaves a price alone', out.tiers[0].price === '$9.99');
 check('leaves an untranslated string alone',
@@ -107,23 +107,23 @@ for (const [ltr, rtl] of Object.entries(RTL_ARTWORK)) {
   check(`${rtl} exists`, existsSync(`public${rtl}`));
 }
 
-const HERO = { hero: { image: { src: '/site/spay-hero-card.png', alt: 'SPay Visa card' } },
+const HERO = { hero: { image: { src: '/site/spay-hero-card.webp', alt: 'SPay Visa card' } },
                logo: { src: '/site/spay-logo.svg', alt: 'SPay' } };
 
 const rtlHero = localiseArtwork(HERO, 'ur') as typeof HERO;
 check('swaps the hero for its mirrored twin',
-  rtlHero.hero.image.src === '/site/spay-hero-card-rtl.png', rtlHero.hero.image.src);
+  rtlHero.hero.image.src === '/site/spay-hero-card-rtl.webp', rtlHero.hero.image.src);
 check('leaves artwork that has no twin', rtlHero.logo.src === '/site/spay-logo.svg');
 check('Arabic gets it too',
-  (localiseArtwork(HERO, 'ar') as typeof HERO).hero.image.src === '/site/spay-hero-card-rtl.png');
+  (localiseArtwork(HERO, 'ar') as typeof HERO).hero.image.src === '/site/spay-hero-card-rtl.webp');
 check('English is untouched', localiseArtwork(HERO, 'en') === HERO);
 check('a left-to-right language is untouched', localiseArtwork(HERO, 'tr') === HERO);
-check('does not mutate the source', HERO.hero.image.src === '/site/spay-hero-card.png');
+check('does not mutate the source', HERO.hero.image.src === '/site/spay-hero-card.webp');
 check('never swaps twice',
-  (localiseArtwork(rtlHero, 'ur') as typeof HERO).hero.image.src === '/site/spay-hero-card-rtl.png');
+  (localiseArtwork(rtlHero, 'ur') as typeof HERO).hero.image.src === '/site/spay-hero-card-rtl.webp');
 check('does NOT rewrite a non-src key that holds the same path',
-  (localiseArtwork({ note: '/site/spay-hero-card.png' }, 'ur') as any).note
-    === '/site/spay-hero-card.png');
+  (localiseArtwork({ note: '/site/spay-hero-card.webp' }, 'ur') as any).note
+    === '/site/spay-hero-card.webp');
 
 
 // ── Prices ────────────────────────────────────────────────────────────

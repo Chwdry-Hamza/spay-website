@@ -9,7 +9,7 @@ export const UR_HOW_IT_WORKS: HowItWorksContent = {
     title: "SPay کارڈ کیسے کام کرتا ہے",
     lede: "سائن اَپ سے پہلی ادائیگی تک، شروع سے آخر تک، تقریباً پانچ منٹ میں۔ یہاں ہر مرحلہ موجود ہے — اکاؤنٹ بنانے سے لے کر اُس لمحے تک جب خریداری آپ کی ہسٹری میں نظر آتی ہے۔",
     image: {
-      src: "/site/spay-phone-hand.png",
+      src: "/site/spay-phone-hand.webp",
       alt: "SPay ایپ دکھاتا ہوا فون ہاتھ میں",
     },
     steps: [
@@ -63,7 +63,7 @@ export const UR_HOW_IT_WORKS: HowItWorksContent = {
       },
     ],
     image: {
-      src: "/site/spay-kyc-phone.png",
+      src: "/site/spay-kyc-phone.webp",
       alt: "فون پر SPay کی KYC تصدیقی اسکرین",
     },
   },

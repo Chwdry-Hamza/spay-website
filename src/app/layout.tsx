@@ -84,9 +84,9 @@ export async function generateMetadata(): Promise<Metadata> {
       seo?.defaultDescription?.trim() || "SPay - Your financial companion",
     metadataBase: new URL(SITE_URL),
     icons: {
-      icon: [{ url: "/spayLogo.jpeg", type: "image/jpeg" }],
-      shortcut: "/spayLogo.jpeg",
-      apple: "/spayLogo.jpeg",
+      icon: [{ url: "/spayLogo.webp", type: "image/jpeg" }],
+      shortcut: "/spayLogo.webp",
+      apple: "/spayLogo.webp",
     },
   };
 

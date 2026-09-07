@@ -37,11 +37,11 @@ export const PL_HOME: HomeContent = {
     lede: "Trzymaj USDT, USDC, ETH i TRX w sieciach Tron i Ethereum. Twoje krypto zasila wirtualną kartę Visa w dolarach, którą stworzysz w aplikacji i wydasz tego samego dnia — wszędzie tam, gdzie akceptowana jest Visa.",
     primary: { label: "Pobierz aplikację SPay", href: APP_STORE_URL },
     secondary: { label: "Porównaj plany kart", href: "#plans" },
-    image: { src: "/site/spay-hero-card.png", alt: "Karta Visa SPay" },
+    image: { src: "/site/spay-hero-card.webp", alt: "Karta Visa SPay" },
   },
 
   features: {
-    image: { src: "/site/spay-phone-hand.png", alt: "Ekran powitalny aplikacji SPay" },
+    image: { src: "/site/spay-phone-hand.webp", alt: "Ekran powitalny aplikacji SPay" },
     title: "Jak działa SPay",
     steps: [
       {
@@ -72,7 +72,7 @@ export const PL_HOME: HomeContent = {
     lede: "Każde konto startuje z portfelami dla najpopularniejszych stablecoinów i monet w dwóch sieciach — każdy z własnym adresem, saldem i bieżącą wartością w dolarach.",
     tokens: ["USDT", "USDC", "ETH", "TRX", "Ethereum · Tron"],
     image: {
-      src: "/site/spay-wallet-networks-v4.png",
+      src: "/site/spay-wallet-networks-v4.webp",
       alt: "Wielowalutowy portfel SPay w sieciach Ethereum i Tron",
     },
     tiles: [
@@ -86,7 +86,7 @@ export const PL_HOME: HomeContent = {
   virtualCard: {
     title: "Wirtualna karta Visa od ręki",
     lede: "Stwórz wirtualną kartę Visa w aplikacji i zacznij płacić od razu. Zasil ją ze swojego salda USDC i płać w dolarach wszędzie tam, gdzie akceptowana jest Visa — online, w sklepach i w portfelu w telefonie.",
-    image: { src: "/site/spay-visa-cards.png", alt: "Wirtualne karty Visa SPay" },
+    image: { src: "/site/spay-visa-cards.webp", alt: "Wirtualne karty Visa SPay" },
   },
 
   plans: {
@@ -125,7 +125,7 @@ export const PL_HOME: HomeContent = {
   send: {
     title: "Wyślij pieniądze do każdego użytkownika SPay",
     lede: "Przelej środki znajomym i rodzinie w SPay w kilka sekund. Pieniądze trafiają prosto na ich kartę, gotowe do wydania.",
-    image: { src: "/site/spay-send-money.png", alt: "Wysyłanie pieniędzy do innego użytkownika SPay" },
+    image: { src: "/site/spay-send-money.webp", alt: "Wysyłanie pieniędzy do innego użytkownika SPay" },
     steps: [
       {
         n: "01",
@@ -161,11 +161,11 @@ export const PL_HOME: HomeContent = {
         body: "Poleć znajomego i zarabiaj na każdym etapie, który osiągnie — z postępem, który możesz śledzić.",
       },
     ],
-    image: { src: "/site/spay-rewards-points-phone.png", alt: "Ekran punktów w aplikacji SPay" },
+    image: { src: "/site/spay-rewards-points-phone.webp", alt: "Ekran punktów w aplikacji SPay" },
   },
 
   personalise: {
-    image: { src: "/site/spay-settings-phone.png", alt: "Ekran ustawień aplikacji SPay w telefonie" },
+    image: { src: "/site/spay-settings-phone.webp", alt: "Ekran ustawień aplikacji SPay w telefonie" },
     title: "Osobista, lokalna i prosta w obsłudze",
     lede: "SPay dopasowuje się do Twojego języka, wyglądu i waluty — a pomoc masz zawsze o jedno dotknięcie.",
     languages: [

@@ -9,7 +9,7 @@ export const DE_HOW_IT_WORKS: HowItWorksContent = {
     title: "So funktioniert die SPay-Karte",
     lede: "Von der Anmeldung bis zur ersten Zahlung, von Anfang bis Ende in etwa fünf Minuten. Hier ist jeder Schritt — vom Erstellen des Kontos bis zu dem Moment, in dem ein Einkauf in Ihrem Verlauf erscheint.",
     image: {
-      src: "/site/spay-phone-hand.png",
+      src: "/site/spay-phone-hand.webp",
       alt: "Hand hält ein Smartphone mit geöffneter SPay-App",
     },
     steps: [
@@ -63,7 +63,7 @@ export const DE_HOW_IT_WORKS: HowItWorksContent = {
       },
     ],
     image: {
-      src: "/site/spay-kyc-phone.png",
+      src: "/site/spay-kyc-phone.webp",
       alt: "SPay KYC-Verifizierung auf einem Smartphone",
     },
   },

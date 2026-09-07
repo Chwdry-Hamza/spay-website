@@ -57,6 +57,8 @@ export default function VirtualCard({ content }: { content: HomeContent["virtual
         style={{ maxWidth: "1600px", margin: "48px auto 0", padding: "0 72px" }}
       >
         <img
+          loading="lazy"
+          decoding="async"
           src={content.image.src}
           alt={content.image.alt}
           style={{ width: "100%", display: "block" }}

@@ -15,7 +15,7 @@ const PROHIBITED_URL = "https://legal.raincards.xyz/legal/prohibitions";
 
 export const PL_CHROME: SiteChromeContent = {
   header: {
-    logo: { src: "/site/spay-logo.png", alt: "SPay" },
+    logo: { src: "/site/spay-logo.webp", alt: "SPay" },
     nav: [
       { label: "Strona główna", href: "/pl/" },
       { label: "O nas", href: "/pl/about/" },
@@ -36,7 +36,7 @@ export const PL_CHROME: SiteChromeContent = {
   },
 
   footer: {
-    logo: { src: "/site/spay-logo.png", alt: "SPay" },
+    logo: { src: "/site/spay-logo.webp", alt: "SPay" },
     tag: "Aplikacja do pieniędzy",
     blurb:
       "Portfel kryptowalutowy i karta Visa w dolarach w jednej aplikacji. Operatorem jest NOVARA TECH L.L.C S.O.C.",

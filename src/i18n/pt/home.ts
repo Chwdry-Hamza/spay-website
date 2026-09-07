@@ -37,11 +37,11 @@ export const PT_HOME: HomeContent = {
     lede: "Guarde USDT, USDC, ETH e TRX nas redes Tron e Ethereum. As suas criptomoedas alimentam um cartão Visa virtual em dólares que cria na app e usa no próprio dia — em qualquer lugar onde a Visa seja aceite.",
     primary: { label: "Obter a app SPay", href: APP_STORE_URL },
     secondary: { label: "Comparar planos de cartão", href: "#plans" },
-    image: { src: "/site/spay-hero-card.png", alt: "Cartão Visa da SPay" },
+    image: { src: "/site/spay-hero-card.webp", alt: "Cartão Visa da SPay" },
   },
 
   features: {
-    image: { src: "/site/spay-phone-hand.png", alt: "Ecrã de boas-vindas da app SPay" },
+    image: { src: "/site/spay-phone-hand.webp", alt: "Ecrã de boas-vindas da app SPay" },
     title: "Como funciona a SPay",
     steps: [
       {
@@ -72,7 +72,7 @@ export const PT_HOME: HomeContent = {
     lede: "Cada conta abre com carteiras para as stablecoins e moedas mais usadas em duas redes — cada uma com o seu endereço, o seu saldo e o valor em dólares em tempo real.",
     tokens: ["USDT", "USDC", "ETH", "TRX", "Ethereum · Tron"],
     image: {
-      src: "/site/spay-wallet-networks-v4.png",
+      src: "/site/spay-wallet-networks-v4.webp",
       alt: "Carteira multimoeda da SPay nas redes Ethereum e Tron",
     },
     tiles: [
@@ -86,7 +86,7 @@ export const PT_HOME: HomeContent = {
   virtualCard: {
     title: "Um cartão Visa virtual num instante",
     lede: "Crie um cartão Visa virtual dentro da app e comece a pagar de imediato. Carregue-o a partir do seu saldo em USDC e pague em dólares onde quer que a Visa seja aceite — online, em lojas e na carteira do telemóvel.",
-    image: { src: "/site/spay-visa-cards.png", alt: "Cartões Visa virtuais da SPay" },
+    image: { src: "/site/spay-visa-cards.webp", alt: "Cartões Visa virtuais da SPay" },
   },
 
   plans: {
@@ -125,7 +125,7 @@ export const PT_HOME: HomeContent = {
   send: {
     title: "Envie dinheiro para qualquer utilizador SPay",
     lede: "Transfira para amigos e família na SPay em segundos. O dinheiro chega diretamente ao cartão deles, pronto a usar.",
-    image: { src: "/site/spay-send-money.png", alt: "Envio de dinheiro para outro utilizador SPay" },
+    image: { src: "/site/spay-send-money.webp", alt: "Envio de dinheiro para outro utilizador SPay" },
     steps: [
       {
         n: "01",
@@ -161,11 +161,11 @@ export const PT_HOME: HomeContent = {
         body: "Convide um amigo e ganhe em cada etapa que ele alcançar, com um progresso que pode acompanhar.",
       },
     ],
-    image: { src: "/site/spay-rewards-points-phone.png", alt: "Ecrã de pontos da app SPay" },
+    image: { src: "/site/spay-rewards-points-phone.webp", alt: "Ecrã de pontos da app SPay" },
   },
 
   personalise: {
-    image: { src: "/site/spay-settings-phone.png", alt: "Ecrã de definições da app SPay num telemóvel" },
+    image: { src: "/site/spay-settings-phone.webp", alt: "Ecrã de definições da app SPay num telemóvel" },
     title: "Pessoal, adaptada a si e fácil de usar",
     lede: "A SPay adapta-se ao seu idioma, ao seu aspeto e à sua moeda — com ajuda sempre a um toque de distância.",
     languages: [

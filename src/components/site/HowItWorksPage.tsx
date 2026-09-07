@@ -252,6 +252,9 @@ export default function HowItWorksPage({
             }}
           >
             <img
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               src={c.hero.image.src}
               alt={c.hero.image.alt}
               style={{ width: "100%", maxWidth: "520px", height: "auto", display: "block" }}
@@ -463,6 +466,8 @@ export default function HowItWorksPage({
           >
             <img
               data-r="bleed"
+              loading="lazy"
+              decoding="async"
               src={c.verification.image.src}
               alt={c.verification.image.alt}
               style={{

@@ -196,6 +196,8 @@ function TierBand({
           style={{ minWidth: "0", display: "flex", justifyContent: "center", order: "0" }}
         >
           <img
+            loading="lazy"
+            decoding="async"
             src={tier.image.src}
             alt={tier.image.alt}
             style={plastic ? PLASTIC_IMAGE : CARD_IMAGE}
@@ -289,6 +291,9 @@ export default function CardPage({ initialContent }: { initialContent: CardConte
             }}
           >
             <img
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               src={c.hero.fan.left.src}
               alt={c.hero.fan.left.alt}
               data-cms-type="image"
@@ -296,6 +301,9 @@ export default function CardPage({ initialContent }: { initialContent: CardConte
               style={{ ...fanCard, transform: "translateX(-58%) rotate(-8deg)" }}
             />
             <img
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               src={c.hero.fan.right.src}
               alt={c.hero.fan.right.alt}
               data-cms-type="image"
@@ -303,6 +311,9 @@ export default function CardPage({ initialContent }: { initialContent: CardConte
               style={{ ...fanCard, transform: "translateX(58%) rotate(8deg)" }}
             />
             <img
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               src={c.hero.fan.front.src}
               alt={c.hero.fan.front.alt}
               data-cms-type="image"

@@ -59,6 +59,8 @@ export default function Send({ content }: { content: HomeContent["send"] }) {
         style={{ maxWidth: "1600px", margin: "24px auto 0", padding: "0 72px" }}
       >
         <img
+          loading="lazy"
+          decoding="async"
           src={content.image.src}
           alt={content.image.alt}
           style={{ width: "100%", maxWidth: "1200px", display: "block", margin: "0 auto" }}

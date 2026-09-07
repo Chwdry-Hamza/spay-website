@@ -105,6 +105,9 @@ export default function Hero({ content }: { content: HomeContent["hero"] }) {
           style={{ position: "relative", width: "100%", aspectRatio: "1/1", minWidth: "0" }}
         >
           <img
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             src={content.image.src}
             alt={content.image.alt}
             style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}

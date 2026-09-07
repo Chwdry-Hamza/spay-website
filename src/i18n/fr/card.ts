@@ -9,15 +9,15 @@ import { APP_STORE_URL } from "@/lib/appStore";
 import type { SiteImage } from "@/lib/site/merge";
 
 const PLATINUM: SiteImage = {
-  src: "/site/card-platinum-sm.png",
+  src: "/site/card-platinum-sm.webp",
   alt: "Carte virtuelle SPay Visa Platinum",
 };
 const SIGNATURE: SiteImage = {
-  src: "/site/card-signature-sm.png",
+  src: "/site/card-signature-sm.webp",
   alt: "Carte virtuelle SPay Visa Signature",
 };
 const INFINITE: SiteImage = {
-  src: "/site/card-infinite-sm.png",
+  src: "/site/card-infinite-sm.webp",
   alt: "Carte virtuelle SPay Visa Infinite",
 };
 
@@ -97,6 +97,6 @@ export const FR_CARD: CardContent = {
       "Livrée à votre adresse — activez-la à réception",
     ],
     cta: { label: "Bientôt disponible", href: "" },
-    image: { src: "/site/card-physical-sm.png", alt: "Carte Visa physique SPay turquoise" },
+    image: { src: "/site/card-physical-sm.webp", alt: "Carte Visa physique SPay turquoise" },
   },
 };

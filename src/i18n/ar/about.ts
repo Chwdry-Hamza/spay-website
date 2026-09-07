@@ -12,14 +12,14 @@ export const AR_ABOUT: AboutContent = {
     appStore: { eyebrow: "حمّل من", name: "App Store", href: APP_STORE_URL },
     playStore: { eyebrow: "احصل عليه من", name: "Google Play", href: PLAY_STORE_URL },
     image: {
-      src: "/site/about-hero-woman-card.png",
+      src: "/site/about-hero-woman-card.webp",
       alt: "امرأة تحمل بطاقة Visa من SPay أثناء استخدامها للتطبيق",
     },
   },
 
   borderless: {
     image: {
-      src: "/site/borderless-banking.png",
+      src: "/site/borderless-banking.webp",
       alt: "الكرة الأرضية تدور حولها مسارات الدفع",
     },
     title: "معيار جديد للخدمات المصرفية بلا حدود",
@@ -36,7 +36,7 @@ export const AR_ABOUT: AboutContent = {
       "يُحفظ رصيدك في SPay بعملتَي USDT وUSDC — وهما عملتان مستقرتان مرتبطتان بالدولار الأمريكي، بحيث تظل قيمة 1 USDT أو 1 USDC مستهدفة عند دولار واحد. بذلك تحصل على أفضل ما في العالمين: سرعة مدفوعات البلوكتشين وكلفتها المنخفضة وامتدادها بلا حدود، دون التقلبات الحادة لعملات مثل Bitcoin.",
       "قيمة أموالك عند الإنفاق هي نفسها عند الاستلام. لا متابعة للرسوم البيانية ولا انتظار للتوقيت المناسب — مجرد دولارات رقمية تتحرك خلال ثوانٍ، وتعمل عبر الحدود، وجاهزة للإنفاق ببطاقة SPay في أي وقت.",
     ],
-    image: { src: "/site/stablecoin-balance.png", alt: "أقراص ذهبية ترمز إلى العملات المستقرة" },
+    image: { src: "/site/stablecoin-balance.webp", alt: "أقراص ذهبية ترمز إلى العملات المستقرة" },
   },
 
   marquee: { label: "احصل على بطاقتك اليوم." },
@@ -46,7 +46,7 @@ export const AR_ABOUT: AboutContent = {
     intro:
       "تمتد الحماية من لحظة فتحك للتطبيق وحتى التنبيه الذي يصلك عند تسجيل دخول جهاز جديد.",
     image: {
-      src: "/site/layered-security.png",
+      src: "/site/layered-security.webp",
       alt: "درع وقفل يرمزان إلى أمان الحساب متعدد الطبقات",
     },
   },

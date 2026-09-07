@@ -15,7 +15,7 @@ const PROHIBITED_URL = "https://legal.raincards.xyz/legal/prohibitions";
 
 export const AR_CHROME: SiteChromeContent = {
   header: {
-    logo: { src: "/site/spay-logo.png", alt: "SPay" },
+    logo: { src: "/site/spay-logo.webp", alt: "SPay" },
     nav: [
       { label: "الرئيسية", href: "/ar/" },
       { label: "من نحن", href: "/ar/about/" },
@@ -36,7 +36,7 @@ export const AR_CHROME: SiteChromeContent = {
   },
 
   footer: {
-    logo: { src: "/site/spay-logo.png", alt: "SPay" },
+    logo: { src: "/site/spay-logo.webp", alt: "SPay" },
     tag: "تطبيق المال",
     blurb:
       "محفظة للعملات الرقمية وبطاقة Visa بالدولار في تطبيق واحد. تُدار بواسطة NOVARA TECH L.L.C S.O.C.",

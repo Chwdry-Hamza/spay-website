@@ -37,7 +37,7 @@ export const HOW_IT_WORKS_DEFAULTS: HowItWorksContent = {
     title: "How the SPay card works",
     lede: "Signup to first payment, end to end, in about five minutes. Here is every step — from creating the account to the moment a purchase shows up in your history.",
     image: {
-      src: "/site/spay-phone-hand.png",
+      src: "/site/spay-phone-hand.webp",
       alt: "Hand holding a phone showing the SPay app",
     },
     steps: [
@@ -91,7 +91,7 @@ export const HOW_IT_WORKS_DEFAULTS: HowItWorksContent = {
       },
     ],
     image: {
-      src: "/site/spay-kyc-phone.png",
+      src: "/site/spay-kyc-phone.webp",
       alt: "SPay KYC verification screen on a phone",
     },
   },

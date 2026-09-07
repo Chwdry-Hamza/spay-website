@@ -12,14 +12,14 @@ export const TR_ABOUT: AboutContent = {
     appStore: { eyebrow: "İndirin", name: "App Store", href: APP_STORE_URL },
     playStore: { eyebrow: "Edinin", name: "Google Play", href: PLAY_STORE_URL },
     image: {
-      src: "/site/about-hero-woman-card.png",
+      src: "/site/about-hero-woman-card.webp",
       alt: "SPay uygulamasını kullanırken SPay Visa kartı tutan kadın",
     },
   },
 
   borderless: {
     image: {
-      src: "/site/borderless-banking.png",
+      src: "/site/borderless-banking.webp",
       alt: "Yörüngesinde ödeme yolları olan dünya küresi",
     },
     title: "Sınırsız bankacılıkta yeni bir standart",
@@ -36,7 +36,7 @@ export const TR_ABOUT: AboutContent = {
       "SPay bakiyeniz USDT ve USDC olarak tutulur — bunlar ABD dolarına sabitlenmiş stablecoin'lerdir, yani 1 USDT veya 1 USDC her zaman 1 dolar değerinde kalmayı hedefler. Böylece her iki dünyanın da en iyisini elde edersiniz: blokzincir ödemelerinin hızı, düşük maliyeti ve sınır tanımayan erişimi; Bitcoin gibi coin'lerin sert fiyat dalgalanmaları olmadan.",
       "Paranız, harcadığınızda aldığınız andaki değerindedir. Grafik takip etmek, piyasa zamanlaması yapmak yok — yalnızca saniyeler içinde hareket eden, sınır ötesinde çalışan ve SPay kartınızda her an harcanmaya hazır dijital dolarlar.",
     ],
-    image: { src: "/site/stablecoin-balance.png", alt: "Altın renkli stablecoin diskleri" },
+    image: { src: "/site/stablecoin-balance.webp", alt: "Altın renkli stablecoin diskleri" },
   },
 
   marquee: { label: "Sen de hemen al." },
@@ -46,7 +46,7 @@ export const TR_ABOUT: AboutContent = {
     intro:
       "Koruma, uygulamayı açtığınız andan yeni bir cihaz giriş yaptığında aldığınız bildirime kadar sürer.",
     image: {
-      src: "/site/layered-security.png",
+      src: "/site/layered-security.webp",
       alt: "Katmanlı hesap güvenliğini temsil eden kalkan ve asma kilit",
     },
   },

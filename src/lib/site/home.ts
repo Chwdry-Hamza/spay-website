@@ -126,11 +126,11 @@ export const HOME_DEFAULTS: HomeContent = {
     primary: { label: "Get the SPay app", href: APP_STORE_URL },
     // The export pointed this at #wallet; the label names the plans band.
     secondary: { label: "Compare card plans", href: "#plans" },
-    image: { src: "/site/spay-hero-card.png", alt: "SPay Visa card" },
+    image: { src: "/site/spay-hero-card.webp", alt: "SPay Visa card" },
   },
 
   features: {
-    image: { src: "/site/spay-phone-hand.png", alt: "SPay app welcome screen" },
+    image: { src: "/site/spay-phone-hand.webp", alt: "SPay app welcome screen" },
     title: "How SPay works",
     steps: [
       {
@@ -161,7 +161,7 @@ export const HOME_DEFAULTS: HomeContent = {
     lede: "Every account opens with wallets for the most widely used stablecoins and coins across two networks — each with its own address, balance and live USD value.",
     tokens: ["USDT", "USDC", "ETH", "TRX", "Ethereum · Tron"],
     image: {
-      src: "/site/spay-wallet-networks-v4.png",
+      src: "/site/spay-wallet-networks-v4.webp",
       alt: "SPay multi-currency wallet across Ethereum and Tron",
     },
     tiles: [
@@ -175,7 +175,7 @@ export const HOME_DEFAULTS: HomeContent = {
   virtualCard: {
     title: "An instant virtual Visa card",
     lede: "Create a virtual Visa card inside the app and start spending right away. Top it up from your USDC balance and pay in dollars anywhere Visa is accepted — online, in stores, and in your mobile wallet.",
-    image: { src: "/site/spay-visa-cards.png", alt: "SPay virtual Visa cards" },
+    image: { src: "/site/spay-visa-cards.webp", alt: "SPay virtual Visa cards" },
   },
 
   plans: {
@@ -214,7 +214,7 @@ export const HOME_DEFAULTS: HomeContent = {
   send: {
     title: "Send Money To Any SPay User",
     lede: "Move funds to friends and family on SPay in seconds. The money lands straight on their card, ready to spend.",
-    image: { src: "/site/spay-send-money.png", alt: "Sending money to another SPay user" },
+    image: { src: "/site/spay-send-money.webp", alt: "Sending money to another SPay user" },
     steps: [
       {
         n: "01",
@@ -241,11 +241,11 @@ export const HOME_DEFAULTS: HomeContent = {
       { n: "03", body: "200 points converts to $1 USDC, redeemable from 1,000 points in flexible steps." },
       { n: "04", body: "Refer a friend and earn at each milestone they reach, with progress you can track." },
     ],
-    image: { src: "/site/spay-rewards-points-phone.png", alt: "SPay app reward points screen" },
+    image: { src: "/site/spay-rewards-points-phone.webp", alt: "SPay app reward points screen" },
   },
 
   personalise: {
-    image: { src: "/site/spay-settings-phone.png", alt: "SPay app settings screen on a phone" },
+    image: { src: "/site/spay-settings-phone.webp", alt: "SPay app settings screen on a phone" },
     title: "Personal, Localised, Easy To Use",
     lede: "SPay adapts to your language, your look and your currency — with help a tap away.",
     languages: [

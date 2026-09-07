@@ -9,7 +9,7 @@ export const AR_HOW_IT_WORKS: HowItWorksContent = {
     title: "كيف تعمل بطاقة SPay",
     lede: "من التسجيل إلى أول عملية دفع، من البداية إلى النهاية، في نحو خمس دقائق. إليك كل خطوة — من إنشاء الحساب حتى اللحظة التي تظهر فيها عملية الشراء في سجلك.",
     image: {
-      src: "/site/spay-phone-hand.png",
+      src: "/site/spay-phone-hand.webp",
       alt: "يد تحمل هاتفًا يعرض تطبيق SPay",
     },
     steps: [
@@ -63,7 +63,7 @@ export const AR_HOW_IT_WORKS: HowItWorksContent = {
       },
     ],
     image: {
-      src: "/site/spay-kyc-phone.png",
+      src: "/site/spay-kyc-phone.webp",
       alt: "شاشة التحقق من الهوية في تطبيق SPay",
     },
   },

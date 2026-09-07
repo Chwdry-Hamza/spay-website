@@ -9,7 +9,7 @@ export const TR_HOW_IT_WORKS: HowItWorksContent = {
     title: "SPay kartı nasıl çalışır",
     lede: "Kayıttan ilk ödemeye kadar, baştan sona yaklaşık beş dakika. İşte her adım — hesabı oluşturmaktan bir harcamanın geçmişinizde göründüğü ana kadar.",
     image: {
-      src: "/site/spay-phone-hand.png",
+      src: "/site/spay-phone-hand.webp",
       alt: "SPay uygulamasının açık olduğu telefonu tutan el",
     },
     steps: [
@@ -63,7 +63,7 @@ export const TR_HOW_IT_WORKS: HowItWorksContent = {
       },
     ],
     image: {
-      src: "/site/spay-kyc-phone.png",
+      src: "/site/spay-kyc-phone.webp",
       alt: "Telefonda SPay KYC doğrulama ekranı",
     },
   },

@@ -43,6 +43,8 @@ export default function Features({ content }: { content: HomeContent["features"]
         style={{ position: "relative", width: "100%", aspectRatio: "3/4", minWidth: "0" }}
       >
         <img
+          loading="lazy"
+          decoding="async"
           src={content.image.src}
           alt={content.image.alt}
           style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}

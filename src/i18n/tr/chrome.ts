@@ -14,7 +14,7 @@ const PROHIBITED_URL = "https://legal.raincards.xyz/legal/prohibitions";
 
 export const TR_CHROME: SiteChromeContent = {
   header: {
-    logo: { src: "/site/spay-logo.png", alt: "SPay" },
+    logo: { src: "/site/spay-logo.webp", alt: "SPay" },
     nav: [
       { label: "Ana sayfa", href: "/tr/" },
       { label: "Hakkımızda", href: "/tr/about/" },
@@ -35,7 +35,7 @@ export const TR_CHROME: SiteChromeContent = {
   },
 
   footer: {
-    logo: { src: "/site/spay-logo.png", alt: "SPay" },
+    logo: { src: "/site/spay-logo.webp", alt: "SPay" },
     tag: "Para uygulaması",
     blurb:
       "Tek uygulamada kripto cüzdanı ve USD Visa kartı. NOVARA TECH L.L.C S.O.C tarafından işletilmektedir.",

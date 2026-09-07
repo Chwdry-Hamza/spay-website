@@ -9,7 +9,7 @@ export const FR_HOW_IT_WORKS: HowItWorksContent = {
     title: "Comment fonctionne la carte SPay",
     lede: "De l’inscription au premier paiement, de bout en bout, en cinq minutes environ. Voici chaque étape — de la création du compte jusqu’au moment où un achat apparaît dans votre historique.",
     image: {
-      src: "/site/spay-phone-hand.png",
+      src: "/site/spay-phone-hand.webp",
       alt: "Main tenant un téléphone avec l’app SPay ouverte",
     },
     steps: [
@@ -63,7 +63,7 @@ export const FR_HOW_IT_WORKS: HowItWorksContent = {
       },
     ],
     image: {
-      src: "/site/spay-kyc-phone.png",
+      src: "/site/spay-kyc-phone.webp",
       alt: "Écran de vérification KYC SPay sur un téléphone",
     },
   },

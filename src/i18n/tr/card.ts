@@ -9,15 +9,15 @@ import { APP_STORE_URL } from "@/lib/appStore";
 import type { SiteImage } from "@/lib/site/merge";
 
 const PLATINUM: SiteImage = {
-  src: "/site/card-platinum-sm.png",
+  src: "/site/card-platinum-sm.webp",
   alt: "SPay Visa Platinum sanal kartı",
 };
 const SIGNATURE: SiteImage = {
-  src: "/site/card-signature-sm.png",
+  src: "/site/card-signature-sm.webp",
   alt: "SPay Visa Signature sanal kartı",
 };
 const INFINITE: SiteImage = {
-  src: "/site/card-infinite-sm.png",
+  src: "/site/card-infinite-sm.webp",
   alt: "SPay Visa Infinite sanal kartı",
 };
 
@@ -97,6 +97,6 @@ export const TR_CARD: CardContent = {
       "Adresinize teslim — geldiğinde aktifleştirin",
     ],
     cta: { label: "Çok yakında", href: "" },
-    image: { src: "/site/card-physical-sm.png", alt: "SPay turkuaz fiziksel Visa kartı" },
+    image: { src: "/site/card-physical-sm.webp", alt: "SPay turkuaz fiziksel Visa kartı" },
   },
 };

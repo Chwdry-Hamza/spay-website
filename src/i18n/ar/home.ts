@@ -44,11 +44,11 @@ export const AR_HOME: HomeContent = {
     // from the right, which points into the text once the layout flips. Only
     // the hand is mirrored — flipping the whole image would reverse "SPay"
     // and "VISA" on the card.
-    image: { src: "/site/spay-hero-card-rtl.png", alt: "بطاقة Visa من SPay" },
+    image: { src: "/site/spay-hero-card-rtl.webp", alt: "بطاقة Visa من SPay" },
   },
 
   features: {
-    image: { src: "/site/spay-phone-hand.png", alt: "شاشة الترحيب في تطبيق SPay" },
+    image: { src: "/site/spay-phone-hand.webp", alt: "شاشة الترحيب في تطبيق SPay" },
     title: "كيف يعمل SPay",
     steps: [
       {
@@ -79,7 +79,7 @@ export const AR_HOME: HomeContent = {
     lede: "يبدأ كل حساب بمحافظ لأكثر العملات المستقرة والعملات الرقمية استخدامًا على شبكتين — لكل منها عنوانها ورصيدها وقيمتها بالدولار لحظة بلحظة.",
     tokens: ["USDT", "USDC", "ETH", "TRX", "Ethereum · Tron"],
     image: {
-      src: "/site/spay-wallet-networks-v4.png",
+      src: "/site/spay-wallet-networks-v4.webp",
       alt: "محفظة SPay متعددة العملات على شبكتَي Ethereum وTron",
     },
     tiles: [
@@ -93,7 +93,7 @@ export const AR_HOME: HomeContent = {
   virtualCard: {
     title: "بطاقة Visa افتراضية في الحال",
     lede: "أنشئ بطاقة Visa افتراضية داخل التطبيق وابدأ الدفع فورًا. اشحنها من رصيدك بعملة USDC وادفع بالدولار في كل مكان تُقبل فيه Visa — عبر الإنترنت وفي المتاجر وفي محفظة هاتفك.",
-    image: { src: "/site/spay-visa-cards.png", alt: "بطاقات Visa الافتراضية من SPay" },
+    image: { src: "/site/spay-visa-cards.webp", alt: "بطاقات Visa الافتراضية من SPay" },
   },
 
   plans: {
@@ -132,7 +132,7 @@ export const AR_HOME: HomeContent = {
   send: {
     title: "أرسل المال إلى أي مستخدم في SPay",
     lede: "حوّل الأموال إلى أصدقائك وعائلتك على SPay خلال ثوانٍ. تصل مباشرة إلى بطاقتهم وجاهزة للإنفاق.",
-    image: { src: "/site/spay-send-money.png", alt: "إرسال الأموال إلى مستخدم آخر في SPay" },
+    image: { src: "/site/spay-send-money.webp", alt: "إرسال الأموال إلى مستخدم آخر في SPay" },
     steps: [
       {
         n: "01",
@@ -168,11 +168,11 @@ export const AR_HOME: HomeContent = {
         body: "ادعُ صديقًا واربح عند كل مرحلة يصل إليها، مع تتبّع واضح للتقدّم.",
       },
     ],
-    image: { src: "/site/spay-rewards-points-phone.png", alt: "شاشة نقاط المكافآت في تطبيق SPay" },
+    image: { src: "/site/spay-rewards-points-phone.webp", alt: "شاشة نقاط المكافآت في تطبيق SPay" },
   },
 
   personalise: {
-    image: { src: "/site/spay-settings-phone.png", alt: "شاشة إعدادات تطبيق SPay على الهاتف" },
+    image: { src: "/site/spay-settings-phone.webp", alt: "شاشة إعدادات تطبيق SPay على الهاتف" },
     title: "شخصية ومحلية وسهلة الاستخدام",
     lede: "يتكيّف SPay مع لغتك ومظهرك وعملتك — والمساعدة دائمًا على بُعد لمسة واحدة.",
     languages: [

@@ -126,6 +126,8 @@ export default function Rewards({ content }: { content: HomeContent["rewards"] }
         >
           <img
             data-r="bleed"
+            loading="lazy"
+            decoding="async"
             src={content.image.src}
             alt={content.image.alt}
             style={{

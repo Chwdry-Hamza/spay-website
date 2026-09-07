@@ -139,6 +139,8 @@ export default function SiteFooter({
       >
         <div style={{ display: "flex", flexDirection: "column", gap: "20px", minWidth: "0" }}>
           <img
+            loading="lazy"
+            decoding="async"
             src={content.logo.src}
             alt={content.logo.alt}
             // Matched to the header logo (46px): the asset is only 412px
