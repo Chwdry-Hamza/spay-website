@@ -1,0 +1,27 @@
+# Cache-Control for the files under public/.
+#
+# WHY THIS EXISTS AND NOT next.config.ts
+# On this host LiteSpeed serves everything under public/ itself — the request
+# never reaches Node, so a `headers()` rule in next.config.ts cannot apply to
+# it. You can see which is which in the response: a public file comes back with
+# `x-turbo-charged-by: LiteSpeed`, a /_next/static file does not (and already
+# carries Next's own one-year immutable header).
+#
+# Cloudflare sits in front and is set to respect the origin, so whatever is set
+# here is what a reader's browser is told.
+#
+# WHERE IT GOES
+# The website root on the server: /home/spayqmyd/spay-website/.htaccess
+# If a .htaccess is already there, ADD this block to it rather than replacing
+# it — Passenger's own directives usually live in that file.
+#
+# WHY A YEAR IS SAFE
+# A file under public/ cannot change without changing its name: the build
+# references it by literal path, so a new picture is a new filename.
+# `immutable` tells the browser not to even ask whether it has changed.
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(?i:webp|avif|png|jpe?g|gif|svg|ico|woff2?|ttf|otf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

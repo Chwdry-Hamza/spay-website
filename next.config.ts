@@ -7,12 +7,14 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   /*
    * A file under /public never changes without changing its name, so it can be
-   * cached for as long as a browser is willing to. It was being sent with a
-   * four-hour lifetime, which meant a reader who came back the next morning
-   * downloaded every image again.
+   * cached for as long as a browser is willing to.
    *
-   * Scoped to the two folders that hold artwork; anything else under /public
-   * keeps Next's own default.
+   * NOTE: on the production host these rules do NOT take effect. LiteSpeed
+   * serves everything under public/ itself and the request never reaches Node
+   * — a public file comes back stamped `x-turbo-charged-by: LiteSpeed`, a
+   * /_next/static file does not. The header that actually reaches a reader is
+   * set in deploy/htaccess-static.txt. These stay for `next start` and for any
+   * host that does route public files through Next.
    */
   async headers() {
     return [
