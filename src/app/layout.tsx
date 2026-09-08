@@ -83,10 +83,24 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       seo?.defaultDescription?.trim() || "SPay - Your financial companion",
     metadataBase: new URL(SITE_URL),
+    /*
+     * PNG, not WebP. Everything else on the site was converted for weight, and
+     * a tab icon was swept up with it — but a favicon is a few kilobytes either
+     * way, and WebP is the one place the saving is not worth having: Safari
+     * does not take it for the tab, and the `type` it was declared with said
+     * JPEG, which is a third answer again.
+     *
+     * Sized rather than one big square: browsers pick from `sizes`, and handing
+     * a 1080×1080 image to a 16px slot makes them do the resizing on every
+     * page. Generated from spayLogo.jpeg, which is the square mark.
+     */
     icons: {
-      icon: [{ url: "/spayLogo.webp", type: "image/jpeg" }],
-      shortcut: "/spayLogo.webp",
-      apple: "/spayLogo.webp",
+      icon: [
+        { url: "/icon-32.png", type: "image/png", sizes: "32x32" },
+        { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      ],
+      shortcut: "/icon-32.png",
+      apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
     },
   };
 
