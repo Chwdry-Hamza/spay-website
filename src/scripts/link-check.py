@@ -24,11 +24,11 @@ import subprocess
 import sys
 
 LOCALES = ['tr', 'de', 'es', 'pl', 'pt', 'fr', 'ar', 'ur']
-PAGES = ['/', '/about/', '/card/', '/contact/', '/how-it-works/', '/blog/']
+PAGES = ['/', '/about/', '/card/', '/contact/', '/blog/']
 BASE = 'http://localhost:3000'
 
 # Routes every language publishes — the ones a link must prefix.
-LOCALISED = ('/about/', '/card/', '/contact/', '/how-it-works/', '/blog/')
+LOCALISED = ('/about/', '/card/', '/contact/', '/blog/')
 # Routes only English has. Staying unprefixed is correct.
 ENGLISH_ONLY = ('/privacy-policy/', '/card-terms/')
 

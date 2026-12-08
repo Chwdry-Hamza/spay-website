@@ -1,25 +1,21 @@
-import type { Metadata } from 'next';
-import BlogCategoryView, { buildCategoryMetadata, parsePage } from '@/components/site/blog/BlogCategoryView';
+import type { Metadata } from "next";
+import { BlogCategoryPage } from "@/components/web/blog/BlogPages";
+import { buildCategoryMetadata, parsePage } from "@/lib/blog-meta";
 
-/** The Urdu category listing. Posts come translated; the slug stays English. */
-export async function generateMetadata({
-  params,
-  searchParams,
-}: {
+const LOCALE = "ur" as const;
+
+type Props = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ page?: string | string[] }>;
-}): Promise<Metadata> {
+};
+
+/** A category listing in Urdu. */
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const [{ slug }, { page }] = await Promise.all([params, searchParams]);
-  return buildCategoryMetadata(slug, 'ur', parsePage(page));
+  return buildCategoryMetadata(slug, LOCALE, parsePage(page));
 }
 
-export default async function Page({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ slug: string }>;
-  searchParams: Promise<{ page?: string | string[] }>;
-}) {
+export default async function Page({ params, searchParams }: Props) {
   const [{ slug }, { page }] = await Promise.all([params, searchParams]);
-  return <BlogCategoryView slug={slug} locale="ur" page={parsePage(page)} />;
+  return <BlogCategoryPage slug={slug} page={parsePage(page)} locale={LOCALE} />;
 }

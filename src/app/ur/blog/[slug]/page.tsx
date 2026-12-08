@@ -1,24 +1,21 @@
-import type { Metadata } from 'next';
-import BlogPostView, { buildPostMetadata } from '@/components/site/blog/BlogPostView';
+import type { Metadata } from "next";
+import ArticlePage from "@/components/web/article/ArticlePage";
+import { buildPostMetadata } from "@/lib/blog-meta";
+
+const LOCALE = "ur" as const;
+
+type Props = { params: Promise<{ slug: string }> };
 
 /**
- * A blog post in Urdu.
- *
- * The slug stays English in every language — one post, one address per locale.
- * When the CMS has no Urdu translation ready the English text is served here
- * and the page is marked noindex, so a duplicate never competes with the
- * original.
+ * A post in Urdu. The slug stays English in every language; the CMS serves the
+ * Urdu translation, or the English text while none is ready.
  */
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  return buildPostMetadata(slug, 'ur');
+  return buildPostMetadata(slug, LOCALE);
 }
 
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+export default async function Page({ params }: Props) {
   const { slug } = await params;
-  return <BlogPostView slug={slug} locale="ur" />;
+  return <ArticlePage slug={slug} locale={LOCALE} />;
 }

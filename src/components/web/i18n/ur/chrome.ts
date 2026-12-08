@@ -1,0 +1,67 @@
+import type { WebDict } from "..";
+
+const chrome: WebDict["chrome"] = {
+  nav: {
+    home: "ہوم",
+    about: "ہمارے بارے میں",
+    card: "کارڈ",
+    blog: "بلاگ",
+    contact: "رابطہ",
+    mainAria: "مرکزی مینو",
+  },
+  header: {
+    logoAlt: "SPay",
+    getApp: "ایپ حاصل کریں",
+    openMenu: "مینو کھولیں",
+  },
+  stores: {
+    appStoreSmall: "ڈاؤن لوڈ کریں",
+    appStore: "App Store",
+    googlePlaySmall: "حاصل کریں",
+    googlePlay: "Google Play",
+  },
+  ctaBand: {
+    aria: "SPay ایپ حاصل کریں",
+    titleA: "کرپٹو سے شاپنگ",
+    titleB: "کے لیے تیار ہیں؟",
+    lead: "گروسری، فلائٹس، سبسکرپشنز یا جوتوں کی اگلی جوڑی۔ سب کی ادائیگی SPay سے کریں، جہاں بھی Visa قبول کیا جاتا ہے۔",
+  },
+  footer: {
+    product: "پروڈکٹ",
+    usdVisaCard: "ڈالر والا Visa کارڈ",
+    plansPricing: "پلانز اور قیمتیں",
+    learn: "سیکھیں",
+    blog: "بلاگ",
+    cardGuides: "کرپٹو کارڈ گائیڈز",
+    walletGuides: "کرپٹو والٹ گائیڈز",
+    walletWithCard: "کارڈ کے ساتھ والٹ",
+    spendingUae: "متحدہ عرب امارات میں کرپٹو خرچ کرنا",
+    company: "کمپنی",
+    aboutSpay: "SPay کے بارے میں",
+    contact: "رابطہ",
+    legal: "قانونی",
+    cardTerms: "کارڈ کی شرائط",
+    privacyPolicy: "رازداری کی پالیسی",
+    eSignConsent: "ای-دستخط کی رضامندی",
+    prohibitedActivities: "ممنوعہ سرگرمیاں",
+    follow: "SPay کو فالو کریں",
+    instagramAria: "Instagram پر SPay",
+    facebookAria: "Facebook پر SPay",
+    xAria: "X پر SPay",
+    tiktokAria: "TikTok پر SPay",
+    copyright: "© 2026 SPay۔ جملہ حقوق محفوظ ہیں۔",
+    issuer: "یہ کارڈ Visa کے لائسنس کے تحت Third National نے جاری کیا ہے۔ Visa، Visa International Service Association کا رجسٹرڈ ٹریڈ مارک ہے۔",
+    language: "زبان",
+  },
+  getApp: {
+    close: "بند کریں",
+    title: "SPay ایپ حاصل کریں",
+    lead: "اپنے فون کے کیمرے سے اسکین کریں",
+    appleQrAria: "App Store پر SPay کا QR کوڈ",
+    appleCaption: "iPhone · App Store",
+    playQrAria: "Google Play پر SPay کا QR کوڈ",
+    playCaption: "Android · Google Play",
+  },
+};
+
+export default chrome;

@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import PerformanceScripts from "@/components/cms/PerformanceScripts";
 import CodeInjection from "@/components/cms/CodeInjection";
-import SiteShell from "@/components/site/SiteShell";
-import ContactPage from "@/components/site/ContactPage";
+import ContactPage from "@/components/web/contact/ContactPage";
 import { getRouteSeoPage, getSeoSetting } from "@/lib/cms";
 import { buildMetadataFromCMS } from "@/lib/cms-meta";
 import { localeAlternates, localeOpenGraph } from "@/lib/site/localeMeta";
-import { getSiteChrome } from "@/lib/site/chrome";
-import { syncPageSource } from "@/lib/site/localePage";
-import { resolveContact } from "@/lib/site/contact";
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSeoSetting();
@@ -30,26 +26,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const [page, chrome] = await Promise.all([
-    getRouteSeoPage("/contact", "Contact", "Content"),
-    getSiteChrome(),
-  ]);
-  const content = resolveContact(page?.sections);
-  // Tell the CMS what English this page renders, so it can translate it
-  // into the other eight. See syncPageSource.
-  await syncPageSource("/contact", "Contact", "Content", content);
-
+  const page = await getRouteSeoPage("/contact", "Contact", "Content");
   return (
-    <SiteShell
-      chrome={chrome}
-      active="/contact/"
-      footerMarginTop="0"
-      footerWatermarkLeft="48px"
-    >
+    <>
       <CodeInjection code={page?.codeInjection} slots={["body"]} />
-      <ContactPage initialContent={content} />
+      <ContactPage />
       <PerformanceScripts perf={undefined} />
       <CodeInjection code={page?.codeInjection} slots={["footer"]} />
-    </SiteShell>
+    </>
   );
 }

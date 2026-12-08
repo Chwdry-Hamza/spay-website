@@ -1,0 +1,67 @@
+import type { WebDict } from "..";
+
+const chrome: WebDict["chrome"] = {
+  nav: {
+    home: "Ana Sayfa",
+    about: "Hakkımızda",
+    card: "Kart",
+    blog: "Blog",
+    contact: "İletişim",
+    mainAria: "Ana menü",
+  },
+  header: {
+    logoAlt: "SPay",
+    getApp: "Uygulamayı indir",
+    openMenu: "Menüyü aç",
+  },
+  stores: {
+    appStoreSmall: "Hemen indir:",
+    appStore: "App Store",
+    googlePlaySmall: "Hemen indir:",
+    googlePlay: "Google Play",
+  },
+  ctaBand: {
+    aria: "SPay uygulamasını indir",
+    titleA: "Kriptoyla alışverişe",
+    titleB: "hazır mısın?",
+    lead: "Market, uçak bileti, abonelikler ya da yeni spor ayakkabıların. Visa’nın geçtiği her yerde hepsini SPay ile öde.",
+  },
+  footer: {
+    product: "Ürün",
+    usdVisaCard: "USD Visa kart",
+    plansPricing: "Planlar ve fiyatlar",
+    learn: "Öğren",
+    blog: "Blog",
+    cardGuides: "Kripto kart rehberleri",
+    walletGuides: "Kripto cüzdan rehberleri",
+    walletWithCard: "Kartlı cüzdan",
+    spendingUae: "BAE’de kripto harcamak",
+    company: "Şirket",
+    aboutSpay: "SPay hakkında",
+    contact: "İletişim",
+    legal: "Yasal",
+    cardTerms: "Kart Koşulları",
+    privacyPolicy: "Gizlilik Politikası",
+    eSignConsent: "E-İmza Onayı",
+    prohibitedActivities: "Yasaklı Faaliyetler",
+    follow: "SPay’i takip et",
+    instagramAria: "Instagram’da SPay",
+    facebookAria: "Facebook’ta SPay",
+    xAria: "X’te SPay",
+    tiktokAria: "TikTok’ta SPay",
+    copyright: "© 2026 SPay. Tüm hakları saklıdır.",
+    issuer: "Kart, Visa lisansıyla Third National tarafından ihraç edilmektedir. Visa, Visa International Service Association’ın tescilli ticari markasıdır.",
+    language: "Dil",
+  },
+  getApp: {
+    close: "Kapat",
+    title: "SPay uygulamasını indir",
+    lead: "Telefonunun kamerasıyla tara",
+    appleQrAria: "App Store’daki SPay için QR kodu",
+    appleCaption: "iPhone · App Store",
+    playQrAria: "Google Play’deki SPay için QR kodu",
+    playCaption: "Android · Google Play",
+  },
+};
+
+export default chrome;

@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import InlineScript from "@/components/InlineScript";
 import { Geist, Geist_Mono, Space_Grotesk, Inter, Noto_Sans_Arabic } from "next/font/google";
 import "./globals.css";
-import "./spay-site.css";
+// The new design (components/web): its responsive layer, base rules and the
+// generated hover classes, in the order the design loads them.
+import "./web-responsive.css";
+import "./web.css";
+import "./web-pseudo.css";
 import CookieConsent from "@/components/CookieConsent";
 import AutoRefresh from "@/components/AutoRefresh";
 import CodeInjection, { HeaderInjectionNodes, splitHeaderInjection } from "@/components/cms/CodeInjection";
@@ -31,15 +36,27 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
 });
 
+// Inter, with exactly the weights the new design (components/web) loads:
+// 300/400/500/700. Text set at 600 or 800 renders with the 700 face, as it
+// does in the design. Do not add 600: every instance shares the family name
+// "Inter", so a 600 face from anywhere changes the design's type.
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["300", "400", "500", "700"],
 });
+
+/**
+ * The design's `--s` scale: 1 up to 1600×950, growing with the screen up to
+ * 3 on 4K, so every `calc(Npx * var(--s, 1))` in components/web scales
+ * together. Runs in <head> before first paint; verbatim from the design.
+ */
+const SCALE_SCRIPT =
+  "(function(){var d=document.documentElement;function f(){var w=window.innerWidth||1440,h=window.innerHeight||900;var s=Math.min(w/1600,h/950);s=Math.max(1,Math.min(3,s));d.style.setProperty('--s',s.toFixed(4));}f();window.addEventListener('resize',f);})();";
 
 // Inter has no Arabic glyphs. Without this the Arabic pages fall back to
 // whatever the operating system happens to ship, which varies wildly in weight
-// and metrics; app/spay-site.css puts this first in the stack under dir="rtl".
+// and metrics; app/web.css puts this first in the stack for Arabic and Urdu.
 const notoArabic = Noto_Sans_Arabic({
   variable: "--font-arabic",
   subsets: ["arabic"],
@@ -182,10 +199,11 @@ export default async function RootLayout({
     splitHeaderInjection(combinedHeader);
 
   return (
-    <html lang={htmlLang} dir={dir} className="h-full w-full scroll-smooth">
+    <html lang={htmlLang} dir={dir} className="h-full w-full scroll-smooth" suppressHydrationWarning>
       <head>
+        <InlineScript code={SCALE_SCRIPT} />
         {headerInlineScripts.length > 0 && (
-          <script dangerouslySetInnerHTML={{ __html: headerInlineScripts.join("\n") }} />
+          <InlineScript code={headerInlineScripts.join("\n")} />
         )}
         <HeaderInjectionNodes html={headerRest} />
       </head>
@@ -204,9 +222,8 @@ export default async function RootLayout({
         <StorePlatformProvider platform={storePlatform}>
           {children}
           <AutoRefresh />
-          {/* The site's own bottom nav is part of the design shell now
-              (components/site/SiteBottomNav), so the layout only keeps the
-              cookie banner. */}
+          {/* The bottom nav is part of the design shell (components/web),
+              so the layout only keeps the cookie banner. */}
           <CookieConsent content={home.cookieConsent} strings={consentStrings(locale)} />
         </StorePlatformProvider>
         <CodeInjection code={globalCode} slots={["footer"]} />

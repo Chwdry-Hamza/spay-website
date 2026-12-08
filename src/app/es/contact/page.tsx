@@ -1,59 +1,24 @@
 import type { Metadata } from "next";
-import { cache } from "react";
 import CodeInjection from "@/components/cms/CodeInjection";
-import SiteShell from "@/components/site/SiteShell";
-import ContactPage from "@/components/site/ContactPage";
-import { buildLocaleMetadata } from "@/lib/site/localeMeta";
-import { getLocalePageContent } from "@/lib/site/localePage";
-import { getLocaleChrome } from "@/lib/site/localeChrome";
-import { resolveContact } from "@/lib/site/contact";
+import ContactPage from "@/components/web/contact/ContactPage";
+import { localeMetadata } from "@/components/web/i18n/meta";
+import { getRouteSeoPage } from "@/lib/cms";
 
 const LOCALE = "es" as const;
 
-/**
- * The contact page in es.
- *
- * Content comes from the CMS: the English `sections` an editor saved, merged
- * onto this repo's defaults, with this language's stored translation
- * substituted in. So an edit made once in English reaches all nine languages,
- * and a string with no translation yet simply stays English rather than
- * vanishing.
- *
- * `cache` is React's, not a network cache: `generateMetadata` and the component
- * both need the page, and this makes that one fetch per request.
- */
-const load = cache(() =>
-  getLocalePageContent({
-    slug: "/contact",
-    title: "Contact",
-    template: "Content",
-    locale: LOCALE,
-    resolve: resolveContact,
-  }),
-);
-
-export async function generateMetadata(): Promise<Metadata> {
-  const { page, site } = await load();
-  return buildLocaleMetadata({
-    locale: LOCALE,
-    path: "/contact/",
-    title: "Contacto — SPay",
-    description: "Chatea con el asistente de IA, habla con una persona o contacta con el equipo por correo y teléfono. Los casos de tarjeta y fraude tienen prioridad.",
-    page,
-    site,
-  });
+/** The contact page in Spanish: the new design, its words from components/web/i18n/es. */
+export function generateMetadata(): Promise<Metadata> {
+  return localeMetadata(LOCALE, "contact");
 }
 
 export default async function Page() {
-  const [{ content, page }, chrome] = await Promise.all([load(), getLocaleChrome(LOCALE)]);
-
+  // The English CMS page: only its code injection is used here.
+  const page = await getRouteSeoPage("/contact", "Contact", "Content");
   return (
-    <SiteShell chrome={chrome} active="/es/contact/"
-      footerMarginTop="0"
-      footerWatermarkLeft="48px">
+    <>
       <CodeInjection code={page?.codeInjection} slots={["body"]} />
-      <ContactPage initialContent={content} />
+      <ContactPage locale={LOCALE} />
       <CodeInjection code={page?.codeInjection} slots={["footer"]} />
-    </SiteShell>
+    </>
   );
 }

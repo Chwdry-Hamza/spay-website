@@ -41,12 +41,12 @@ export const LOCALES: readonly LocaleDef[] = [
   // the target market becomes Brazil — the two differ in more than spelling.
   { code: "pt", label: "Português", htmlLang: "pt", dir: "ltr", ogLocale: "pt_PT", prefix: "/pt" },
   { code: "fr", label: "Français", htmlLang: "fr", dir: "ltr", ogLocale: "fr_FR", prefix: "/fr" },
-  // The first right-to-left language. `dir` reaches <html> through the root
-  // layout, which flips flex/grid automatically; the physical offsets the
-  // design hard-codes are mirrored by the [dir="rtl"] block in spay-site.css.
+  // Right-to-left. `dir` reaches <html> through the root layout; the design
+  // pages keep their left-to-right layout and set only the text direction
+  // (components/web/WebShell, [data-rtl] in app/web.css).
   { code: "ar", label: "العربية", htmlLang: "ar", dir: "rtl", ogLocale: "ar_AR", prefix: "/ar" },
   // Urdu is written in the Arabic script, so it needs no mirroring rules of its
-  // own — the [dir="rtl"] block covers it. It is set in Naskh (Noto Sans
+  // own — the same [data-rtl] rules cover it. It is set in Naskh (Noto Sans
   // Arabic, which carries Urdu's extra letters) rather than Nastaliq: Nastaliq
   // needs roughly 2.3x the line height and would break the design's 1.02
   // headings everywhere.
@@ -91,14 +91,14 @@ export function localeHref(locale: Locale, rest: string): string {
  */
 const TRANSLATED_PATHS: Record<Locale, readonly string[]> = {
   en: ["*"],
-  tr: ["/", "/about/", "/card/", "/how-it-works/", "/contact/", "/blog/"],
-  de: ["/", "/about/", "/card/", "/how-it-works/", "/contact/", "/blog/"],
-  es: ["/", "/about/", "/card/", "/how-it-works/", "/contact/", "/blog/"],
-  pl: ["/", "/about/", "/card/", "/how-it-works/", "/contact/", "/blog/"],
-  pt: ["/", "/about/", "/card/", "/how-it-works/", "/contact/", "/blog/"],
-  fr: ["/", "/about/", "/card/", "/how-it-works/", "/contact/", "/blog/"],
-  ar: ["/", "/about/", "/card/", "/how-it-works/", "/contact/", "/blog/"],
-  ur: ["/", "/about/", "/card/", "/how-it-works/", "/contact/", "/blog/"],
+  tr: ["/", "/about/", "/card/", "/contact/", "/blog/"],
+  de: ["/", "/about/", "/card/", "/contact/", "/blog/"],
+  es: ["/", "/about/", "/card/", "/contact/", "/blog/"],
+  pl: ["/", "/about/", "/card/", "/contact/", "/blog/"],
+  pt: ["/", "/about/", "/card/", "/contact/", "/blog/"],
+  fr: ["/", "/about/", "/card/", "/contact/", "/blog/"],
+  ar: ["/", "/about/", "/card/", "/contact/", "/blog/"],
+  ur: ["/", "/about/", "/card/", "/contact/", "/blog/"],
 };
 
 export function hasTranslation(locale: Locale, rest: string): boolean {

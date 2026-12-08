@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import BlogTagView, { buildTagMetadata, parsePage } from '@/components/site/blog/BlogTagView';
+import { buildTagMetadata, parsePage } from '@/lib/blog-meta';
+import { BlogTagPage } from '@/components/web/blog/BlogPages';
 
 /** The English tag listing. Each locale has the same wrapper. */
 export async function generateMetadata({
@@ -21,5 +22,5 @@ export default async function Page({
   searchParams: Promise<{ page?: string | string[] }>;
 }) {
   const [{ tag }, { page }] = await Promise.all([params, searchParams]);
-  return <BlogTagView tag={tag} locale="en" page={parsePage(page)} />;
+  return <BlogTagPage tag={tag} page={parsePage(page)} />;
 }

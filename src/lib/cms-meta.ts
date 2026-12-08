@@ -132,10 +132,16 @@ export function buildListingMetadata(input: ListingMetaInput): Metadata {
   const canonical = canonicalUrl(basePath);
   const isPaged = page > 1;
   const pageTitle = isPaged ? `${title} – Page ${page}` : title;
+  const metaDescription = description || site?.defaultDescription || undefined;
+  // Listings have no cover of their own: share the site-wide default image,
+  // so a blog or category link still shows a picture when it is shared.
+  const image = site?.defaultOgImage
+    ? [{ url: site.defaultOgImage, alt: pageTitle }]
+    : undefined;
 
   return {
     title: exactTitle ? { absolute: pageTitle } : pageTitle,
-    description: description || site?.defaultDescription || undefined,
+    description: metaDescription,
     alternates: { canonical },
     robots: {
       index: !noindex && !isPaged,
@@ -143,10 +149,18 @@ export function buildListingMetadata(input: ListingMetaInput): Metadata {
     },
     openGraph: {
       title: pageTitle,
-      description: description || site?.defaultDescription || undefined,
+      description: metaDescription,
       url: canonical,
       siteName: site?.siteName || 'Spay',
       type: 'website',
+      ...(image ? { images: image } : {}),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: pageTitle,
+      description: metaDescription,
+      ...(site?.twitterHandle ? { site: site.twitterHandle } : {}),
+      ...(image ? { images: image } : {}),
     },
   };
 }

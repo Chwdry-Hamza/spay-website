@@ -1,0 +1,67 @@
+import type { WebDict } from "..";
+
+const chrome: WebDict["chrome"] = {
+  nav: {
+    home: "Accueil",
+    about: "À propos",
+    card: "Carte",
+    blog: "Blog",
+    contact: "Contact",
+    mainAria: "Navigation principale",
+  },
+  header: {
+    logoAlt: "SPay",
+    getApp: "Obtenir l’app",
+    openMenu: "Ouvrir le menu",
+  },
+  stores: {
+    appStoreSmall: "Télécharger sur",
+    appStore: "App Store",
+    googlePlaySmall: "Disponible sur",
+    googlePlay: "Google Play",
+  },
+  ctaBand: {
+    aria: "Obtenir l’app SPay",
+    titleA: "Envie de payer",
+    titleB: "en crypto ?",
+    lead: "Courses, billets d’avion, abonnements ou votre prochaine paire de baskets. Payez tout avec SPay, partout où Visa est accepté.",
+  },
+  footer: {
+    product: "Produit",
+    usdVisaCard: "Carte Visa en USD",
+    plansPricing: "Offres et tarifs",
+    learn: "Ressources",
+    blog: "Blog",
+    cardGuides: "Guides des cartes crypto",
+    walletGuides: "Guides des portefeuilles crypto",
+    walletWithCard: "Portefeuille avec carte",
+    spendingUae: "Dépenser ses cryptos aux Émirats",
+    company: "Entreprise",
+    aboutSpay: "À propos de SPay",
+    contact: "Contact",
+    legal: "Mentions légales",
+    cardTerms: "Conditions de la carte",
+    privacyPolicy: "Politique de confidentialité",
+    eSignConsent: "Consentement à la signature électronique",
+    prohibitedActivities: "Activités interdites",
+    follow: "Suivre SPay",
+    instagramAria: "SPay sur Instagram",
+    facebookAria: "SPay sur Facebook",
+    xAria: "SPay sur X",
+    tiktokAria: "SPay sur TikTok",
+    copyright: "© 2026 SPay. Tous droits réservés.",
+    issuer: "Carte émise par Third National sous licence Visa. Visa est une marque déposée de Visa International Service Association.",
+    language: "Langue",
+  },
+  getApp: {
+    close: "Fermer",
+    title: "Obtenir l’app SPay",
+    lead: "Scannez avec l’appareil photo de votre téléphone",
+    appleQrAria: "QR code de SPay sur l’App Store",
+    appleCaption: "iPhone · App Store",
+    playQrAria: "QR code de SPay sur Google Play",
+    playCaption: "Android · Google Play",
+  },
+};
+
+export default chrome;

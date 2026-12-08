@@ -1,0 +1,67 @@
+import type { WebDict } from "..";
+
+const chrome: WebDict["chrome"] = {
+  nav: {
+    home: "Start",
+    about: "O nas",
+    card: "Karta",
+    blog: "Blog",
+    contact: "Kontakt",
+    mainAria: "Menu główne",
+  },
+  header: {
+    logoAlt: "SPay",
+    getApp: "Pobierz aplikację",
+    openMenu: "Otwórz menu",
+  },
+  stores: {
+    appStoreSmall: "Pobierz z",
+    appStore: "App Store",
+    googlePlaySmall: "Pobierz z",
+    googlePlay: "Google Play",
+  },
+  ctaBand: {
+    aria: "Pobierz aplikację SPay",
+    titleA: "Chcesz płacić",
+    titleB: "kryptowalutą?",
+    lead: "Zakupy spożywcze, loty, subskrypcje czy nowa para sneakersów. Za wszystko zapłacisz SPay, wszędzie tam, gdzie akceptowana jest Visa.",
+  },
+  footer: {
+    product: "Produkt",
+    usdVisaCard: "Karta Visa w USD",
+    plansPricing: "Plany i ceny",
+    learn: "Wiedza",
+    blog: "Blog",
+    cardGuides: "Poradniki o kartach krypto",
+    walletGuides: "Poradniki o portfelach krypto",
+    walletWithCard: "Portfel z kartą",
+    spendingUae: "Płacenie krypto w ZEA",
+    company: "Firma",
+    aboutSpay: "O SPay",
+    contact: "Kontakt",
+    legal: "Informacje prawne",
+    cardTerms: "Regulamin karty",
+    privacyPolicy: "Polityka prywatności",
+    eSignConsent: "Zgoda na podpis elektroniczny",
+    prohibitedActivities: "Działania zabronione",
+    follow: "Obserwuj SPay",
+    instagramAria: "SPay na Instagramie",
+    facebookAria: "SPay na Facebooku",
+    xAria: "SPay na X",
+    tiktokAria: "SPay na TikToku",
+    copyright: "© 2026 SPay. Wszelkie prawa zastrzeżone.",
+    issuer: "Karta wydawana przez Third National na licencji Visa. Visa jest zastrzeżonym znakiem towarowym Visa International Service Association.",
+    language: "Język",
+  },
+  getApp: {
+    close: "Zamknij",
+    title: "Pobierz aplikację SPay",
+    lead: "Zeskanuj aparatem w telefonie",
+    appleQrAria: "Kod QR do SPay w App Store",
+    appleCaption: "iPhone · App Store",
+    playQrAria: "Kod QR do SPay w Google Play",
+    playCaption: "Android · Google Play",
+  },
+};
+
+export default chrome;

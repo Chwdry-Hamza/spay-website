@@ -33,6 +33,19 @@ const nextConfig: NextConfig = {
     ];
   },
 
+  /*
+   * /how-it-works was removed with the 2026 redesign. Its old URLs (English and
+   * the eight translations) go permanently to the matching home page, which
+   * also keeps the catch-all [slug] route from serving the CMS stub record the
+   * page had auto-registered.
+   */
+  async redirects() {
+    return [
+      { source: '/how-it-works', destination: '/', permanent: true },
+      { source: '/:locale(tr|de|es|pl|pt|fr|ar|ur)/how-it-works', destination: '/:locale/', permanent: true },
+    ];
+  },
+
   images: {
     unoptimized: true,
     remotePatterns: [

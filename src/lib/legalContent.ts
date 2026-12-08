@@ -229,21 +229,22 @@ export const CARD_TERMS_DEFAULTS: LegalContent = {
   },
 };
 
-function mergeValue(def: any, raw: any): any {
+function mergeValue(def: unknown, raw: unknown): unknown {
   if (raw === undefined || raw === null) return def;
   if (Array.isArray(def)) {
-    const rawArr = Array.isArray(raw) ? raw : [];
+    const rawArr: unknown[] = Array.isArray(raw) ? raw : [];
     return def.map((d, i) => mergeValue(d, rawArr[i]));
   }
   if (def && typeof def === 'object') {
     if (typeof raw !== 'object' || Array.isArray(raw)) return def;
-    const out: Record<string, any> = {};
-    for (const k of Object.keys(def)) out[k] = mergeValue(def[k], raw[k]);
+    const src = raw as Record<string, unknown>;
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(def)) out[k] = mergeValue(v, src[k]);
     return out;
   }
   return raw;
 }
 
-export function resolveLegalContent(defaults: LegalContent, raw: any): LegalContent {
+export function resolveLegalContent(defaults: LegalContent, raw: unknown): LegalContent {
   return mergeValue(defaults, raw ?? {}) as LegalContent;
 }

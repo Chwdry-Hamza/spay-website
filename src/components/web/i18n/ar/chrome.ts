@@ -1,0 +1,67 @@
+import type { WebDict } from "..";
+
+const chrome: WebDict["chrome"] = {
+  nav: {
+    home: "الرئيسية",
+    about: "من نحن",
+    card: "البطاقة",
+    blog: "المدونة",
+    contact: "تواصل معنا",
+    mainAria: "القائمة الرئيسية",
+  },
+  header: {
+    logoAlt: "SPay",
+    getApp: "حمّل التطبيق",
+    openMenu: "فتح القائمة",
+  },
+  stores: {
+    appStoreSmall: "حمّله من",
+    appStore: "App Store",
+    googlePlaySmall: "احصل عليه من",
+    googlePlay: "Google Play",
+  },
+  ctaBand: {
+    aria: "حمّل تطبيق SPay",
+    titleA: "جاهز للتسوّق",
+    titleB: "بالعملات الرقمية؟",
+    lead: "البقالة، تذاكر الطيران، الاشتراكات أو حذاؤك الرياضي القادم. ادفع ثمنها كلها مع SPay، في أي مكان يقبل Visa.",
+  },
+  footer: {
+    product: "المنتج",
+    usdVisaCard: "بطاقة Visa بالدولار",
+    plansPricing: "الباقات والأسعار",
+    learn: "تعلّم",
+    blog: "المدونة",
+    cardGuides: "أدلة بطاقات العملات الرقمية",
+    walletGuides: "أدلة محافظ العملات الرقمية",
+    walletWithCard: "محفظة مع بطاقة",
+    spendingUae: "إنفاق العملات الرقمية في الإمارات",
+    company: "الشركة",
+    aboutSpay: "عن SPay",
+    contact: "تواصل معنا",
+    legal: "قانوني",
+    cardTerms: "شروط البطاقة",
+    privacyPolicy: "سياسة الخصوصية",
+    eSignConsent: "الموافقة على التوقيع الإلكتروني",
+    prohibitedActivities: "الأنشطة المحظورة",
+    follow: "تابع SPay",
+    instagramAria: "SPay على Instagram",
+    facebookAria: "SPay على Facebook",
+    xAria: "SPay على X",
+    tiktokAria: "SPay على TikTok",
+    copyright: "© 2026 SPay. جميع الحقوق محفوظة.",
+    issuer: "البطاقة صادرة عن Third National بموجب ترخيص من Visa. ‏Visa علامة تجارية مسجلة لشركة Visa International Service Association.",
+    language: "اللغة",
+  },
+  getApp: {
+    close: "إغلاق",
+    title: "حمّل تطبيق SPay",
+    lead: "امسح الرمز بكاميرا هاتفك",
+    appleQrAria: "رمز QR لتطبيق SPay على App Store",
+    appleCaption: "iPhone · App Store",
+    playQrAria: "رمز QR لتطبيق SPay على Google Play",
+    playCaption: "Android · Google Play",
+  },
+};
+
+export default chrome;

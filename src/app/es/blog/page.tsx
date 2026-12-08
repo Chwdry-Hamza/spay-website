@@ -1,21 +1,18 @@
-import type { Metadata } from 'next';
-import BlogIndexView, { buildBlogIndexMetadata, parsePage } from '@/components/site/blog/BlogIndexView';
+import type { Metadata } from "next";
+import { BlogIndexPage } from "@/components/web/blog/BlogPages";
+import { buildBlogIndexMetadata, parsePage } from "@/lib/blog-meta";
 
-/** The Spanish blog index. Content comes from the CMS, already translated. */
-export async function generateMetadata({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string | string[] }>;
-}): Promise<Metadata> {
+const LOCALE = "es" as const;
+
+type Props = { searchParams: Promise<{ page?: string | string[] }> };
+
+/** The blog index in Spanish. Posts come from the CMS in Spanish where translated. */
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const { page } = await searchParams;
-  return buildBlogIndexMetadata('es', parsePage(page));
+  return buildBlogIndexMetadata(LOCALE, parsePage(page));
 }
 
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string | string[] }>;
-}) {
+export default async function Page({ searchParams }: Props) {
   const { page } = await searchParams;
-  return <BlogIndexView locale="es" page={parsePage(page)} />;
+  return <BlogIndexPage page={parsePage(page)} locale={LOCALE} />;
 }

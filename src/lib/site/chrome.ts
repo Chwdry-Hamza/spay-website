@@ -55,7 +55,6 @@ export const SITE_CHROME_DEFAULTS: SiteChromeContent = {
       { label: "Home", href: "/" },
       { label: "About", href: "/about/" },
       { label: "Card", href: "/card/" },
-      { label: "How it works", href: "/how-it-works/" },
     ],
     contact: { label: "Contact us", href: "/contact/" },
     appLabel: "Get app",
@@ -66,7 +65,6 @@ export const SITE_CHROME_DEFAULTS: SiteChromeContent = {
       { label: "Home", href: "/" },
       { label: "About", href: "/about/" },
       { label: "Card", href: "/card/" },
-      { label: "How it works", href: "/how-it-works/" },
     ],
   },
 

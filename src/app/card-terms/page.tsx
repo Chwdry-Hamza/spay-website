@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import PerformanceScripts from "@/components/cms/PerformanceScripts";
 import CodeInjection from "@/components/cms/CodeInjection";
-import LegalSections from "@/components/LegalSections";
-import SiteShell from "@/components/site/SiteShell";
+import TextPage from "@/components/web/text/TextPage";
+import LegalBody from "@/components/web/text/LegalBody";
 import { getRouteSeoPage, getSeoSetting } from "@/lib/cms";
-import { getSiteChrome } from "@/lib/site/chrome";
 import { buildMetadataFromCMS } from "@/lib/cms-meta";
 import { CARD_TERMS_DEFAULTS, resolveLegalContent } from "@/lib/legalContent";
 
@@ -21,18 +20,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CardTermsPage() {
-  const [page, chrome] = await Promise.all([
-    getRouteSeoPage("/card-terms", "Card Terms", "Legal"),
-    getSiteChrome(),
-  ]);
+  const page = await getRouteSeoPage("/card-terms", "Card Terms", "Legal");
   const content = resolveLegalContent(CARD_TERMS_DEFAULTS, page?.sections);
 
   return (
-    <SiteShell chrome={chrome} active="/card-terms/" footerMarginTop="0" footerWatermarkLeft="48px">
+    <>
       <CodeInjection code={page?.codeInjection} slots={["body"]} />
-      <LegalSections initialContent={content} defaults={CARD_TERMS_DEFAULTS} />
+      <TextPage label="Card Terms" custom={<LegalBody initialContent={content} defaults={CARD_TERMS_DEFAULTS} />} />
       <PerformanceScripts perf={undefined} />
       <CodeInjection code={page?.codeInjection} slots={["footer"]} />
-    </SiteShell>
+    </>
   );
 }

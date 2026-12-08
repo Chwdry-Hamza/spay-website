@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import BlogCategoryView, { buildCategoryMetadata, parsePage } from '@/components/site/blog/BlogCategoryView';
+import { buildCategoryMetadata, parsePage } from '@/lib/blog-meta';
+import { BlogCategoryPage } from '@/components/web/blog/BlogPages';
 
 /** The English category listing. Each locale has the same wrapper. */
 export async function generateMetadata({
@@ -21,5 +22,5 @@ export default async function Page({
   searchParams: Promise<{ page?: string | string[] }>;
 }) {
   const [{ slug }, { page }] = await Promise.all([params, searchParams]);
-  return <BlogCategoryView slug={slug} locale="en" page={parsePage(page)} />;
+  return <BlogCategoryPage slug={slug} page={parsePage(page)} />;
 }

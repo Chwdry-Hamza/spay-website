@@ -1,0 +1,67 @@
+import type { WebDict } from "..";
+
+const chrome: WebDict["chrome"] = {
+  nav: {
+    home: "Inicio",
+    about: "Nosotros",
+    card: "Tarjeta",
+    blog: "Blog",
+    contact: "Contacto",
+    mainAria: "Principal",
+  },
+  header: {
+    logoAlt: "SPay",
+    getApp: "Descargar app",
+    openMenu: "Abrir menú",
+  },
+  stores: {
+    appStoreSmall: "Descárgalo en el",
+    appStore: "App Store",
+    googlePlaySmall: "Disponible en",
+    googlePlay: "Google Play",
+  },
+  ctaBand: {
+    aria: "Descarga la app de SPay",
+    titleA: "¿Listo para comprar",
+    titleB: "con cripto?",
+    lead: "El súper, vuelos, suscripciones o tus próximas zapatillas. Págalo todo con SPay, en cualquier lugar donde acepten Visa.",
+  },
+  footer: {
+    product: "Producto",
+    usdVisaCard: "Tarjeta Visa en USD",
+    plansPricing: "Planes y precios",
+    learn: "Aprende",
+    blog: "Blog",
+    cardGuides: "Guías de tarjetas cripto",
+    walletGuides: "Guías de wallets cripto",
+    walletWithCard: "Wallet con tarjeta",
+    spendingUae: "Gastar cripto en los EAU",
+    company: "Empresa",
+    aboutSpay: "Sobre SPay",
+    contact: "Contacto",
+    legal: "Legal",
+    cardTerms: "Términos de la tarjeta",
+    privacyPolicy: "Política de privacidad",
+    eSignConsent: "Consentimiento de firma electrónica",
+    prohibitedActivities: "Actividades prohibidas",
+    follow: "Sigue a SPay",
+    instagramAria: "SPay en Instagram",
+    facebookAria: "SPay en Facebook",
+    xAria: "SPay en X",
+    tiktokAria: "SPay en TikTok",
+    copyright: "© 2026 SPay. Todos los derechos reservados.",
+    issuer: "Tarjeta emitida por Third National bajo licencia de Visa. Visa es una marca registrada de Visa International Service Association.",
+    language: "Idioma",
+  },
+  getApp: {
+    close: "Cerrar",
+    title: "Descarga la app de SPay",
+    lead: "Escanea con la cámara de tu teléfono",
+    appleQrAria: "Código QR de SPay en la App Store",
+    appleCaption: "iPhone · App Store",
+    playQrAria: "Código QR de SPay en Google Play",
+    playCaption: "Android · Google Play",
+  },
+};
+
+export default chrome;

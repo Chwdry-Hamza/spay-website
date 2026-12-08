@@ -1,25 +1,21 @@
-import type { Metadata } from 'next';
-import BlogTagView, { buildTagMetadata, parsePage } from '@/components/site/blog/BlogTagView';
+import type { Metadata } from "next";
+import { BlogTagPage } from "@/components/web/blog/BlogPages";
+import { buildTagMetadata, parsePage } from "@/lib/blog-meta";
 
-/** The German tag listing. Tags are URL keys and stay English in every language. */
-export async function generateMetadata({
-  params,
-  searchParams,
-}: {
+const LOCALE = "de" as const;
+
+type Props = {
   params: Promise<{ tag: string }>;
   searchParams: Promise<{ page?: string | string[] }>;
-}): Promise<Metadata> {
+};
+
+/** A tag listing in German. The tag itself stays English (it is a URL key). */
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const [{ tag }, { page }] = await Promise.all([params, searchParams]);
-  return buildTagMetadata(tag, 'de', parsePage(page));
+  return buildTagMetadata(tag, LOCALE, parsePage(page));
 }
 
-export default async function Page({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ tag: string }>;
-  searchParams: Promise<{ page?: string | string[] }>;
-}) {
+export default async function Page({ params, searchParams }: Props) {
   const [{ tag }, { page }] = await Promise.all([params, searchParams]);
-  return <BlogTagView tag={tag} locale="de" page={parsePage(page)} />;
+  return <BlogTagPage tag={tag} page={parsePage(page)} locale={LOCALE} />;
 }

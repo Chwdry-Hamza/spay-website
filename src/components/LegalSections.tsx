@@ -56,7 +56,7 @@ function pushBold(parts: React.ReactNode[], text: string) {
 }
 
 /** Render text with [label](url) links, auto-linked emails/URLs, and **bold**. */
-function rich(text: string): React.ReactNode[] {
+export function rich(text: string): React.ReactNode[] {
   const parts: React.ReactNode[] = [];
   const re = /\[([^\]]+)\]\(([^)]+)\)/g;
   let last = 0;

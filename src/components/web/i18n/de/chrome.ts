@@ -1,0 +1,67 @@
+import type { WebDict } from "..";
+
+const chrome: WebDict["chrome"] = {
+  nav: {
+    home: "Start",
+    about: "Über uns",
+    card: "Karte",
+    blog: "Blog",
+    contact: "Kontakt",
+    mainAria: "Hauptmenü",
+  },
+  header: {
+    logoAlt: "SPay",
+    getApp: "App holen",
+    openMenu: "Menü öffnen",
+  },
+  stores: {
+    appStoreSmall: "Laden im",
+    appStore: "App Store",
+    googlePlaySmall: "Jetzt bei",
+    googlePlay: "Google Play",
+  },
+  ctaBand: {
+    aria: "Die SPay App herunterladen",
+    titleA: "Bereit, mit Krypto",
+    titleB: "einzukaufen?",
+    lead: "Lebensmittel, Flüge, Abos oder die nächsten Sneaker: Bezahlen Sie alles mit SPay, überall dort, wo Visa akzeptiert wird.",
+  },
+  footer: {
+    product: "Produkt",
+    usdVisaCard: "USD-Visa-Karte",
+    plansPricing: "Tarife & Preise",
+    learn: "Wissen",
+    blog: "Blog",
+    cardGuides: "Ratgeber zu Kryptokarten",
+    walletGuides: "Ratgeber zu Krypto-Wallets",
+    walletWithCard: "Wallet mit Karte",
+    spendingUae: "Krypto ausgeben in den VAE",
+    company: "Unternehmen",
+    aboutSpay: "Über SPay",
+    contact: "Kontakt",
+    legal: "Rechtliches",
+    cardTerms: "Kartenbedingungen",
+    privacyPolicy: "Datenschutzerklärung",
+    eSignConsent: "Einwilligung zur E-Signatur",
+    prohibitedActivities: "Verbotene Aktivitäten",
+    follow: "SPay folgen",
+    instagramAria: "SPay auf Instagram",
+    facebookAria: "SPay auf Facebook",
+    xAria: "SPay auf X",
+    tiktokAria: "SPay auf TikTok",
+    copyright: "© 2026 SPay. Alle Rechte vorbehalten.",
+    issuer: "Die Karte wird von Third National unter Lizenz von Visa ausgegeben. Visa ist eine eingetragene Marke der Visa International Service Association.",
+    language: "Sprache",
+  },
+  getApp: {
+    close: "Schließen",
+    title: "Die SPay App herunterladen",
+    lead: "Mit der Handykamera scannen",
+    appleQrAria: "QR-Code für SPay im App Store",
+    appleCaption: "iPhone · App Store",
+    playQrAria: "QR-Code für SPay bei Google Play",
+    playCaption: "Android · Google Play",
+  },
+};
+
+export default chrome;

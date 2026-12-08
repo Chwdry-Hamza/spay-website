@@ -1,15 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import SiteShell from '@/components/site/SiteShell';
-import { PageHero, PageBody } from '@/components/site/PageBands';
-import Breadcrumbs from '@/components/cms/Breadcrumbs';
+import TextPage from '@/components/web/text/TextPage';
 import TiptapRenderer from '@/components/cms/TiptapRenderer';
 import PerformanceScripts from '@/components/cms/PerformanceScripts';
 import CodeInjection from '@/components/cms/CodeInjection';
 import { getPageBySlug, getSeoSetting, structuredDataOf } from '@/lib/cms';
-import { getSiteChrome } from '@/lib/site/chrome';
 import { buildMetadataFromCMS } from '@/lib/cms-meta';
-import { buildFromSchemaField, type Crumb } from '@/lib/structured-data';
+import { buildBreadcrumbList, buildFromSchemaField, type Crumb } from '@/lib/structured-data';
 import { serializeJsonLd } from '@/lib/sanitize';
 
 /**
@@ -64,7 +61,7 @@ export default async function CmsPage({
   const { slug } = await params;
   if (STATIC_SLUGS.has(slug)) notFound();
 
-  const [page, chrome] = await Promise.all([getPageBySlug(toCmsSlug(slug)), getSiteChrome()]);
+  const page = await getPageBySlug(toCmsSlug(slug));
   if (!page) notFound();
 
   const { nodes: schemaNodes, customRaw } = buildFromSchemaField(structuredDataOf(page));
@@ -73,15 +70,16 @@ export default async function CmsPage({
     { name: page.title, url: toCmsSlug(slug) },
   ];
 
+  const breadcrumbs = buildBreadcrumbList(crumbs);
+
   return (
-    <SiteShell
-      chrome={chrome}
-      active={`/${slug}/`}
-      footerMarginTop="0"
-      footerWatermarkLeft="48px"
-    >
+    <>
       <CodeInjection code={page.codeInjection} slots={['body']} />
 
+      {/* The design shows no visible trail; the structured data is kept. */}
+      {breadcrumbs && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }} />
+      )}
       {schemaNodes.map((node, i) => (
         <script
           key={i}
@@ -96,16 +94,12 @@ export default async function CmsPage({
         />
       )}
 
-      <PageHero title={page.title} intro={page.excerpt} above={<Breadcrumbs crumbs={crumbs} />} />
-
-      <PageBody>
-        <article>
-          <TiptapRenderer content={page.content} className="text-base md:text-lg" />
-        </article>
-      </PageBody>
+      <TextPage label={page.title} title={page.title} lead={page.excerpt || undefined} motionKey={slug}>
+        <TiptapRenderer content={page.content} />
+      </TextPage>
 
       <PerformanceScripts perf={page.performance} />
       <CodeInjection code={page.codeInjection} slots={['footer']} />
-    </SiteShell>
+    </>
   );
 }

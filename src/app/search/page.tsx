@@ -1,12 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import SiteShell from '@/components/site/SiteShell';
-import { PageHero, PageBody } from '@/components/site/PageBands';
-import BlogSearchBar from '@/components/cms/BlogSearchBar';
 import PerformanceScripts from '@/components/cms/PerformanceScripts';
+import TextPage from '@/components/web/text/TextPage';
 import { search, getCrawlSetting, type SearchHit } from '@/lib/cms';
-import { getSiteChrome } from '@/lib/site/chrome';
-import { SITE } from '@/lib/site/palette';
 
 // Search results are user-specific — always render fresh.
 export const dynamic = 'force-dynamic';
@@ -49,84 +45,49 @@ export default async function SearchPage({
     }
   }
 
-  const chrome = await getSiteChrome();
+  const summary = q
+    ? total > 0
+      ? `${total} result${total === 1 ? '' : 's'} for “${q}”`
+      : `No results for “${q}”. Try a shorter word, or browse the blog.`
+    : 'Find articles and pages across SPay.';
 
   return (
-    <SiteShell chrome={chrome} active="/search/" footerMarginTop="0" footerWatermarkLeft="48px">
-      <PageHero
+    <>
+      <TextPage
+        label="Search"
         title="Search"
-        intro={
-          q
-            ? total > 0
-              ? `${total} result${total === 1 ? '' : 's'} for “${q}”`
-              : `No results for “${q}”.`
-            : undefined
+        motionKey={q}
+        lead={
+          <>
+            <p style={{ margin: 0 }}>{summary}</p>
+            <form className="bl-search" action="/search/" method="get" role="search">
+              <input type="search" name="q" defaultValue={q} placeholder="Search articles and pages" aria-label="Search articles and pages" autoComplete="off" />
+              <button type="submit" aria-label="Search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2.2"></circle><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"></path></svg>
+              </button>
+            </form>
+          </>
         }
       >
-        <BlogSearchBar defaultValue={q} />
-      </PageHero>
-
-      <PageBody>
-        <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-          {results.map((hit) => (
-            <li
-              key={`${hit.kind}-${hit._id}`}
-              data-reveal="up"
-              style={{ borderTop: `1px solid ${SITE.line}` }}
-            >
-              <Link
-                href={hitHref(hit)}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '8px',
-                  padding: '28px 0',
-                  color: 'inherit',
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    letterSpacing: '2px',
-                    textTransform: 'uppercase',
-                    color: SITE.brandMuted,
-                  }}
-                >
-                  {hit.kind === 'post' ? hit.categoryName || 'Blog' : 'Page'}
-                </span>
-                <h2
-                  style={{
-                    margin: 0,
-                    fontSize: '24px',
-                    lineHeight: 1.25,
-                    fontWeight: 700,
-                    letterSpacing: '-0.5px',
-                    color: SITE.brand,
-                  }}
-                >
-                  {hit.title}
-                </h2>
-                {hit.excerpt && (
-                  <p
-                    style={{
-                      margin: 0,
-                      fontSize: '17px',
-                      lineHeight: 1.7,
-                      color: SITE.body,
-                      textWrap: 'pretty',
-                    }}
-                  >
-                    {hit.excerpt}
-                  </p>
-                )}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </PageBody>
-
+        {results.length > 0 ? (
+          <ul className="tx-hits">
+            {results.map((hit) => (
+              <li key={`${hit.kind}-${hit._id}`}>
+                <Link href={hitHref(hit)}>
+                  <p className="ar-meta">{hit.kind === 'post' ? hit.categoryName || 'Blog' : 'Page'}</p>
+                  <h2>{hit.title}</h2>
+                  {hit.excerpt && <p>{hit.excerpt}</p>}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : q ? (
+          <div className="tx-actions">
+            <Link className="tx-btn" href="/blog/">Browse the blog</Link>
+          </div>
+        ) : null}
+      </TextPage>
       <PerformanceScripts perf={undefined} />
-    </SiteShell>
+    </>
   );
 }

@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import PerformanceScripts from "@/components/cms/PerformanceScripts";
 import CodeInjection from "@/components/cms/CodeInjection";
-import SiteShell from "@/components/site/SiteShell";
-import CardPage from "@/components/site/CardPage";
+import CardPage from "@/components/web/card/CardPage";
 import { getRouteSeoPage, getSeoSetting } from "@/lib/cms";
 import { buildMetadataFromCMS } from "@/lib/cms-meta";
 import { localeAlternates, localeOpenGraph } from "@/lib/site/localeMeta";
-import { getSiteChrome } from "@/lib/site/chrome";
-import { syncPageSource } from "@/lib/site/localePage";
-import { resolveCard } from "@/lib/site/card";
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSeoSetting();
@@ -30,21 +26,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const [page, chrome] = await Promise.all([
-    getRouteSeoPage("/card", "Card", "Content"),
-    getSiteChrome(),
-  ]);
-  const content = resolveCard(page?.sections);
-  // Tell the CMS what English this page renders, so it can translate it
-  // into the other eight. See syncPageSource.
-  await syncPageSource("/card", "Card", "Content", content);
-
+  const page = await getRouteSeoPage("/card", "Card", "Content");
   return (
-    <SiteShell chrome={chrome} active="/card/" footerWatermarkLeft="48px">
+    <>
       <CodeInjection code={page?.codeInjection} slots={["body"]} />
-      <CardPage initialContent={content} />
+      <CardPage />
       <PerformanceScripts perf={undefined} />
       <CodeInjection code={page?.codeInjection} slots={["footer"]} />
-    </SiteShell>
+    </>
   );
 }

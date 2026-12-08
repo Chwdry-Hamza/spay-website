@@ -1,0 +1,361 @@
+/* spay-website/source/responsive.css, scoped under .spay-web (generated). */
+/* SPay responsive layer.
+   Desktop (>1080px) is the inline-style baseline written in each page.
+   These media queries override it for tablet (<=1080px) and mobile (<=500px).
+   !important is required because the baseline lives in inline style attributes. */
+
+html:has(.spay-web) { overflow-x: hidden; }
+html:has(.spay-web) body { overflow-x: clip; }
+.spay-web img, .spay-web svg, .spay-web video { max-width: 100%; }
+
+/* the app-style header pills exist only on tablet/mobile */
+@media (min-width: 1081px) {
+  .spay-web [data-r="hdr-app"], .spay-web [data-r="hdr-contact"], .spay-web [data-r="botnav"] { display: none !important; }
+}
+
+/* ===================== TABLET AND BELOW (<= 1080px) ===================== */
+@media (max-width: 1080px) {
+
+  /* page gutters */
+  .spay-web :is(:is([style*="max-width: 1600px"], [style*="max-width:1600px"]), :is([style*="max-width: calc(1600px"], [style*="max-width:calc(1600px"])) { padding-left: calc(40px * var(--s, 1)) !important; padding-right: calc(40px * var(--s, 1)) !important; }
+
+  /* explicit two-column editorial splits collapse to one column */
+  .spay-web :is([style*="grid-template-columns: minmax("], [style*="grid-template-columns:minmax("]) { grid-template-columns: minmax(0, 1fr) !important; }
+
+  /* footer link columns: 5-up -> 2-up */
+  .spay-web footer > div:first-of-type {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: calc(44px * var(--s, 1)) calc(32px * var(--s, 1)) !important;
+    padding-top: calc(64px * var(--s, 1)) !important;
+  }
+  .spay-web footer > div:first-of-type > div:first-of-type { grid-column: 1 / -1 !important; }
+
+  /* art that bleeds past the grid on desktop comes back inside it */
+  .spay-web [data-r="bleed"] { width: 100% !important; max-width: 100% !important; }
+  .spay-web :is([style*="margin-left: clamp("], [style*="margin-left:clamp("]), .spay-web :is([style*="margin-right: clamp("], [style*="margin-right:clamp("]) { margin-left: 0 !important; margin-right: 0 !important; }
+  .spay-web :is([style*="margin: -32px -72px"], [style*="margin:-32px -72px"]) { margin: 0 !important; }
+  .spay-web :is([style*="margin-top: -64px"], [style*="margin-top:-64px"]) { margin-top: 0 !important; }
+
+  /* mid-page section art: full width of the band, flush with its floor */
+  .spay-web [data-r="section-art"] {
+    margin: calc(12px * var(--s, 1)) 0 0 !important;
+    align-self: end !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+  }
+  .spay-web [data-r="section-art"] > img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    object-fit: contain !important;
+  }
+  /* stacked bands read text first, image after */
+  .spay-web #features > div:first-of-type { order: 2 !important; }
+  .spay-web #features > div:nth-of-type(2) { order: 1 !important; }
+  .spay-web #personalise > div > div:first-of-type { order: 2 !important; }
+  .spay-web #personalise > div > div:nth-of-type(2) { order: 1 !important; }
+  .spay-web #borderless > div > div:first-of-type { order: 2 !important; }
+  .spay-web #borderless > div > div:nth-of-type(2) { order: 1 !important; }
+  .spay-web #wallet > div > div[data-r="wallet-art"] { order: 2 !important; }
+  .spay-web #rewards [data-r="section-art"] { order: 2 !important; }
+
+  /* about hero art: flush on the band floor, a touch larger */
+  .spay-web #top > div:has([data-r="hero-art"]) { padding-bottom: 0 !important; row-gap: calc(24px * var(--s, 1)) !important; align-items: end !important; }
+  .spay-web section#top > div:has([data-r="hero-art"]):not([data-x]) { padding-bottom: 0 !important; }
+  .spay-web #top > div:has([data-r="hero-art"]) > div[style*="padding-bottom"] { padding-bottom: calc(24px * var(--s, 1)) !important; }
+  .spay-web section#top:has([data-r="hero-art"]) { padding-bottom: 0 !important; min-height: 0 !important; }
+  .spay-web [data-r="hero-art"] { margin: calc(12px * var(--s, 1)) -32px 0 !important; align-self: end !important; overflow: hidden !important; }
+  .spay-web [data-r="hero-art"] [data-r="bleed"] { width: 108% !important; max-width: calc(720px * var(--s, 1)) !important; height: auto !important; object-fit: contain !important; margin: 0 auto !important; }
+
+  /* rewards points phone: keep it modest when the band stacks */
+  .spay-web #rewards [data-r="section-art"] { padding: 0 0 calc(48px * var(--s, 1)) !important; }
+  .spay-web #rewards [data-r="section-art"] > img { width: 100% !important; max-width: calc(360px * var(--s, 1)) !important; margin: 0 auto !important; }
+  .spay-web #verification [data-r="section-art"] { padding: 0 0 calc(48px * var(--s, 1)) !important; }
+  .spay-web #verification [data-r="section-art"] > img { width: 100% !important; max-width: calc(720px * var(--s, 1)) !important; margin: 0 auto !important; }
+  .spay-web div:has(> [data-r="section-art"]) { row-gap: 0 !important; grid-template-columns: minmax(0, 1fr) !important; }
+  .spay-web div:has(> [data-r="section-art"]) > div[style*="padding-bottom"] { padding-bottom: 0 !important; }
+  .spay-web #rewards, .spay-web #verification { padding-bottom: 0 !important; }
+
+  /* heroes stop filling the viewport once they stack */
+  .spay-web #top { min-height: 0 !important; }
+  .spay-web #top > div:not(:is(:is([style*="padding: 0px 72px"], [style*="padding:0px 72px"]), :is([style*="padding: 0 calc(72px"], [style*="padding:0 calc(72px"]), :is([style*="padding: 0px calc(72px"], [style*="padding:0px calc(72px"]))) { padding-top: calc(48px * var(--s, 1)) !important; padding-bottom: calc(48px * var(--s, 1)) !important; }
+
+  /* the sticky phone mock unsticks when its column stacks */
+  .spay-web :is([style*="position: sticky"], [style*="position:sticky"]):is(:is([style*="top: 150px"], [style*="top:150px"]), :is([style*="top: calc(150px"], [style*="top:calc(150px"])) { position: static !important; }
+
+  /* pricing plans: 3-up -> single column (3 narrow columns clip their text) */
+  .spay-web [data-r="plans"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: center !important;
+    gap: calc(52px * var(--s, 1)) !important;
+    margin-top: calc(64px * var(--s, 1)) !important;
+  }
+  .spay-web [data-r="plans"] > div { width: 100%; max-width: calc(440px * var(--s, 1)) !important; box-sizing: border-box !important; }
+
+  /* header: desktop nav out, app-style pills + bottom nav in (same as mobile) */
+  .spay-web [data-r="hdr-nav"], .spay-web [data-r="hdr-cta"] { display: none !important; }
+  .spay-web [data-r="hdr-toggle"], .spay-web [data-r="hdr-panel"] { display: none !important; }
+  .spay-web [data-r="hdr-app"], .spay-web [data-r="hdr-contact"] { display: inline-flex !important; }
+  .spay-web [data-r="hdr-contact"] { margin-left: auto !important; }
+  .spay-web header div:is([style*="justify-content: space-between"], [style*="justify-content:space-between"]) { flex-wrap: nowrap !important; gap: calc(10px * var(--s, 1)) !important; }
+  .spay-web [data-r="botnav"] { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: min(calc(520px * var(--s, 1)), calc(100% - calc(24px * var(--s, 1)))) !important; }
+  .spay-web footer { padding-bottom: calc(116px * var(--s, 1)) !important; }
+}
+
+/* ===================== MOBILE (<= 500px) ===================== */
+@media (max-width: 500px) {
+
+  .spay-web :is(:is([style*="max-width: 1600px"], [style*="max-width:1600px"]), :is([style*="max-width: calc(1600px"], [style*="max-width:calc(1600px"])) { padding-left: calc(20px * var(--s, 1)) !important; padding-right: calc(20px * var(--s, 1)) !important; }
+
+  /* everything is one column */
+  .spay-web [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+  .spay-web footer > div:first-of-type {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: calc(34px * var(--s, 1)) calc(22px * var(--s, 1)) !important;
+    padding-top: calc(52px * var(--s, 1)) !important;
+  }
+  .spay-web footer > div:first-of-type > div:first-child { grid-column: 1 / -1 !important; }
+
+  /* tighter vertical rhythm */
+  .spay-web section:not([aria-label="Get yours today"]):not([id="top"]):not(#one-app):not(#app-card):not(#virtual-cards):not(#plans) { padding-top: calc(56px * var(--s, 1)) !important; padding-bottom: calc(56px * var(--s, 1)) !important; }
+  .spay-web section#top:not([data-h]) { padding-top: calc(22px * var(--s, 1)) !important; padding-bottom: calc(22px * var(--s, 1)) !important; }
+  .spay-web #verification { padding-bottom: 0 !important; }
+  .spay-web :is(:is([style*="padding-bottom: 104px"], [style*="padding-bottom:104px"]), :is([style*="padding-bottom: calc(104px"], [style*="padding-bottom:calc(104px"])) { padding-bottom: calc(56px * var(--s, 1)) !important; }
+  .spay-web [aria-label="Get yours today"] { padding-top: calc(16px * var(--s, 1)) !important; padding-bottom: calc(16px * var(--s, 1)) !important; }
+  .spay-web #top > div:not(:is(:is([style*="padding: 0px 72px"], [style*="padding:0px 72px"]), :is([style*="padding: 0 calc(72px"], [style*="padding:0 calc(72px"]), :is([style*="padding: 0px calc(72px"], [style*="padding:0px calc(72px"]))) { padding-top: calc(34px * var(--s, 1)) !important; padding-bottom: calc(40px * var(--s, 1)) !important; }
+
+  /* hero art fills the section width and sits flush on the section floor */
+  .spay-web #top > div:has([data-r="hero-art"]) { padding-bottom: 0 !important; row-gap: calc(24px * var(--s, 1)) !important; }
+  .spay-web [data-r="hero-art"] { margin: 0 -20px !important; align-self: end !important; }
+  .spay-web [data-r="hero-art"] [data-r="bleed"] { width: 116% !important; max-width: none !important; height: auto !important; object-fit: contain !important; margin: 0 auto !important; }
+  .spay-web section#top:has([data-r="hero-art"]) { padding-bottom: 0 !important; }
+  .spay-web #top > div:has([data-r="hero-art"]) > div[style*="padding-bottom"] { padding-bottom: 0 !important; }
+
+
+  /* multi-currency wallet art bleeds to the screen edges */
+  .spay-web [data-r="wallet-art"] { margin: 0 -20px !important; overflow: hidden !important; }
+  .spay-web [data-r="wallet-art"] > img { width: 116% !important; max-width: none !important; }
+
+  /* hero CTA pair: identical size, stacked full width */
+  .spay-web [data-r="hero-cta"] { flex-direction: column !important; align-items: stretch !important; gap: calc(12px * var(--s, 1)) !important; }
+  .spay-web [data-r="hero-cta"] > a {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: calc(18px * var(--s, 1)) calc(24px * var(--s, 1)) !important;
+    font-size: calc(15px * var(--s, 1)) !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+  }
+
+  /* card page hero fan: bigger on phones */
+  .spay-web [data-r="card-fan"] { margin-left: -20px !important; margin-right: -20px !important; width: calc(100% + calc(40px * var(--s, 1))) !important; }
+  .spay-web [data-r="card-fan"] > img { max-width: none !important; }
+  .spay-web [data-r="card-fan"] > img:nth-child(1) { width: 50% !important; transform: translateX(-44%) rotate(-8deg) !important; }
+  .spay-web [data-r="card-fan"] > img:nth-child(2) { width: 50% !important; transform: translateX(44%) rotate(8deg) !important; }
+  .spay-web [data-r="card-fan"] > img:nth-child(3) { width: 52% !important; }
+
+  /* homepage hero card art */  .spay-web [data-r="hero-card"] { width: 112% !important; margin-left: -6% !important; }
+
+  /* full-width art bands */  .spay-web [data-r="wide-art"] { padding-left: 0 !important; padding-right: 0 !important; overflow: hidden !important; }
+  .spay-web [data-r="wide-art"] > img { width: 104% !important; max-width: none !important; margin-left: -2% !important; }
+
+  /* mid-page section art: full width, flush with the section floor */
+  .spay-web [data-r="section-art"] {
+    margin: calc(12px * var(--s, 1)) -20px 0 !important;
+    align-self: end !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+  }
+  .spay-web [data-r="section-art"] > img {
+    width: 118% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    object-fit: contain !important;
+  }
+  /* kill the text column's floor padding so the art can reach the bottom */
+  .spay-web #rewards [data-r="section-art"] { margin: calc(24px * var(--s, 1)) 0 0 !important; padding: 0 0 calc(40px * var(--s, 1)) !important; overflow: visible !important; }
+  .spay-web #rewards [data-r="section-art"] > img { width: 100% !important; max-width: calc(280px * var(--s, 1)) !important; margin: 0 auto !important; }
+  .spay-web #verification [data-r="section-art"] { margin: calc(24px * var(--s, 1)) -20px 0 !important; padding: 0 0 calc(40px * var(--s, 1)) !important; overflow: hidden !important; }
+  .spay-web #verification [data-r="section-art"] > img { width: 132% !important; max-width: none !important; margin: 0 auto !important; }
+  .spay-web div:has(> [data-r="section-art"]) { row-gap: 0 !important; }
+  .spay-web div:has(> [data-r="section-art"]) > div[style*="padding-bottom"] { padding-bottom: 0 !important; }
+  .spay-web #rewards, .spay-web #verification, .spay-web section#rewards:has([data-r="section-art"]), .spay-web section#verification:has([data-r="section-art"]) { padding-bottom: 0 !important; }
+
+  /* button rows wrap instead of overflowing */
+  .spay-web #top :is([style*="display: flex"], [style*="display:flex"]):not([style*="column"]):not([style*="max-content"]) { flex-wrap: wrap; }
+
+  /* pricing cards keep a comfortable gutter on phones */
+  .spay-web [data-r="plans"] {
+    padding-left: calc(24px * var(--s, 1)) !important;
+    padding-right: calc(24px * var(--s, 1)) !important;
+    box-sizing: border-box !important;
+    gap: calc(46px * var(--s, 1)) !important;
+  }
+  .spay-web [data-r="plans"] > div { padding: calc(34px * var(--s, 1)) calc(26px * var(--s, 1)) calc(30px * var(--s, 1)) !important; box-sizing: border-box !important; }
+  .spay-web [data-r="plans"] > div:is(:is([style*="padding: 54px"], [style*="padding:54px"]), :is([style*="padding: calc(54px"], [style*="padding:calc(54px"])) { padding-top: calc(46px * var(--s, 1)) !important; }
+
+  /* hamburger out, bottom nav in */
+  .spay-web [data-r="hdr-toggle"] { display: none !important; }
+  .spay-web [data-r="hdr-panel"] { display: none !important; }
+  .spay-web [data-r="botnav"] { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .spay-web [data-r="hdr-app"], .spay-web [data-r="hdr-contact"] { display: inline-flex !important; }
+  /* both pills stay on one row, pushed to the right */
+  .spay-web header div:is([style*="justify-content: space-between"], [style*="justify-content:space-between"]) { flex-wrap: nowrap !important; gap: calc(8px * var(--s, 1)) !important; }
+  .spay-web [data-r="hdr-contact"] { margin-left: auto !important; }
+  .spay-web [data-r="hdr-app"], .spay-web [data-r="hdr-contact"] { font-size: calc(11px * var(--s, 1)) !important; letter-spacing: 0.3px !important; padding: calc(9px * var(--s, 1)) calc(12px * var(--s, 1)) !important; }
+  .spay-web footer { padding-bottom: calc(116px * var(--s, 1)) !important; }
+
+  .spay-web header img[alt="SPay"] { height: calc(42px * var(--s, 1)) !important; }
+  .spay-web header > div:is(:is([style*="max-width: 1600px"], [style*="max-width:1600px"]), :is([style*="max-width: calc(1600px"], [style*="max-width:calc(1600px"])) { padding-top: calc(16px * var(--s, 1)) !important; }
+
+  /* store buttons go full width */
+  .spay-web a[href*="apps.apple"]:not([data-r="hdr-app"]):not([data-r="plan-cta"]), .spay-web a[href*="play.google"]:not([data-r="hdr-app"]):not([data-r="plan-cta"]) { width: 100%; box-sizing: border-box; justify-content: center; min-width: 0 !important; }
+  .spay-web [data-r="hdr-app"] { width: auto !important; }
+
+  /* legal / meta rows read left-aligned rather than justified */
+  .spay-web footer :is([style*="justify-content: space-between"], [style*="justify-content:space-between"]) { justify-content: flex-start !important; }
+}
+
+/* ===================== HEADER: no wrap at the tablet→desktop crossover ===================== */
+@media (min-width: 1081px) and (max-width: 1400px) {
+  .spay-web header div:is([style*="justify-content: space-between"], [style*="justify-content:space-between"]) { flex-wrap: nowrap !important; gap: calc(16px * var(--s, 1)) !important; }
+  .spay-web header img[alt="SPay"] { height: calc(48px * var(--s, 1)) !important; }
+  .spay-web [data-r="hdr-nav"] { flex-wrap: nowrap !important; gap: calc(18px * var(--s, 1)) !important; }
+  .spay-web [data-r="hdr-nav"] a { font-size: calc(14px * var(--s, 1)) !important; white-space: nowrap !important; }
+  .spay-web header a[href="#contact"], .spay-web header a[href*="apps.apple"], .spay-web header a[href*="play.google"] { white-space: nowrap !important; }
+  .spay-web [data-r="hdr-cta"] { flex-wrap: nowrap !important; gap: calc(10px * var(--s, 1)) !important; }
+  .spay-web [data-r="hdr-cta"] a { font-size: calc(14px * var(--s, 1)) !important; padding: calc(13px * var(--s, 1)) calc(20px * var(--s, 1)) !important; white-space: nowrap !important; }
+  .spay-web [data-r="hdr-nav"] a:is(:is([style*="border-radius: 999px"], [style*="border-radius:999px"]), :is([style*="border-radius: calc(999px"], [style*="border-radius:calc(999px"])) { padding: calc(9px * var(--s, 1)) calc(18px * var(--s, 1)) !important; }
+}
+
+/* ===================== JOURNEY CONNECTOR ===================== */
+/* desktop: 6-up — no tails past the first/last circle of a row */
+.spay-web #journey > div > div > div > div:nth-child(6n+1)::after,
+.spay-web #journey > div > div > div > div:nth-child(6n)::before { display: none !important; }
+
+@media (max-width: 1400px) and (min-width: 1081px) {
+  .spay-web #journey > div > div > div { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .spay-web #journey > div > div > div > div:nth-child(n)::before,
+  .spay-web #journey > div > div > div > div:nth-child(n)::after { display: block !important; }
+  .spay-web #journey > div > div > div > div:nth-child(4n+1)::after,
+  .spay-web #journey > div > div > div > div:nth-child(4n)::before { display: none !important; }
+}
+
+@media (max-width: 1080px) {
+  .spay-web #journey > div > div > div { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .spay-web #journey > div > div > div > div:nth-child(n)::before,
+  .spay-web #journey > div > div > div > div:nth-child(n)::after { display: block !important; }
+  .spay-web #journey > div > div > div > div:nth-child(3n+1)::after,
+  .spay-web #journey > div > div > div > div:nth-child(3n)::before { display: none !important; }
+}
+
+@media (max-width: 700px) {
+  .spay-web #journey > div > div > div { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .spay-web #journey > div > div > div > div:nth-child(n)::before,
+  .spay-web #journey > div > div > div > div:nth-child(n)::after { display: block !important; }
+  .spay-web #journey > div > div > div > div:nth-child(2n+1)::after,
+  .spay-web #journey > div > div > div > div:nth-child(2n)::before { display: none !important; }
+}
+
+@media (max-width: 500px) {
+  .spay-web #journey > div > div > div { grid-template-columns: minmax(0, 1fr) !important; }
+  .spay-web #journey > div > div > div > div::before,
+  .spay-web #journey > div > div > div > div::after { display: none !important; }
+}
+
+/* ===================== FOOTER: about half a screen on tablet and phone =====================
+ * On desktop the footer is about half the screen; below 1080px the link
+ * columns stacked two by two with desktop spacing, so it filled a tablet's
+ * screen and ran past a phone's (the user's request: half, like desktop).
+ * Same content, tighter: tablets get the four link columns in one row; phones
+ * keep two columns with smaller type and spacing, and the two store buttons
+ * side by side. The bottom padding still clears the floating nav pill.
+ */
+@media (max-width: 1080px) {
+  .spay-web footer { padding-bottom: calc(96px * var(--s, 1)) !important; }
+  .spay-web footer > div:first-of-type {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: calc(28px * var(--s, 1)) calc(24px * var(--s, 1)) !important;
+    padding-top: calc(40px * var(--s, 1)) !important;
+  }
+  .spay-web footer > div:first-of-type > div:first-child { grid-column: 1 / -1 !important; }
+  .spay-web footer nav h3 { margin-bottom: calc(12px * var(--s, 1)) !important; }
+  .spay-web footer nav ul { gap: calc(9px * var(--s, 1)) !important; }
+  .spay-web footer nav a { font-size: calc(15px * var(--s, 1)) !important; }
+  .spay-web footer > div[aria-hidden]:not([data-ft]):not([style*="position"]) { height: calc(28px * var(--s, 1)) !important; }
+  .spay-web footer > div:nth-last-of-type(2) { padding-bottom: calc(14px * var(--s, 1)) !important; }
+  .spay-web footer > div:last-of-type { padding-bottom: calc(16px * var(--s, 1)) !important; }
+}
+@media (max-width: 700px) {
+  .spay-web footer > div:first-of-type {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: calc(20px * var(--s, 1)) calc(16px * var(--s, 1)) !important;
+    padding-top: calc(28px * var(--s, 1)) !important;
+  }
+  .spay-web footer > div:first-of-type > div:first-child > div { flex-wrap: nowrap !important; gap: calc(10px * var(--s, 1)) !important; }
+  .spay-web footer nav h3 { margin-bottom: calc(8px * var(--s, 1)) !important; font-size: calc(11px * var(--s, 1)) !important; }
+  .spay-web footer nav ul { gap: calc(5px * var(--s, 1)) !important; }
+  .spay-web footer nav a { font-size: calc(14px * var(--s, 1)) !important; }
+  .spay-web footer > div[aria-hidden]:not([data-ft]):not([style*="position"]) { height: calc(18px * var(--s, 1)) !important; }
+  .spay-web footer > div:nth-last-of-type(2) { gap: calc(12px * var(--s, 1)) !important; }
+  .spay-web footer > div:nth-last-of-type(2) > span { font-size: calc(11px * var(--s, 1)) !important; }
+  .spay-web footer > div:nth-last-of-type(2) a { width: calc(36px * var(--s, 1)) !important; height: calc(36px * var(--s, 1)) !important; }
+  .spay-web footer > div:last-of-type { font-size: calc(11px * var(--s, 1)) !important; line-height: 1.5 !important; gap: calc(4px * var(--s, 1)) !important; }
+}
+
+/* ===================== STORE BUTTONS: pills like the header's "Get app" =====================
+ * The user's request: the App Store / Google Play buttons (CTA band, footer
+ * and every other page) were rounded rectangles, full width on phones; now
+ * on every screen they are fully rounded pills of the header "Get app"
+ * button's size, side by side: same 999px radius, its padding (12px × 18px,
+ * 9px × 14px on phones as the header's) and a 13px bold label. The small
+ * "Download on the" / "Get it on" line does not fit that height and is
+ * hidden (the store icon and name stay).
+ */
+.spay-web :is(div, p):has(> a[href*="apps.apple"]:not([data-r="hdr-app"]):not([data-r="plan-cta"])):has(> a[href*="play.google"]) {
+  flex-direction: row !important; flex-wrap: wrap !important; gap: calc(10px * var(--s, 1)) !important;
+}
+.spay-web :is(a[href*="apps.apple"], a[href*="play.google"]):not([data-r="hdr-app"]):not([data-r="plan-cta"]):has(> svg) {
+  width: auto !important; min-width: 0 !important; height: auto !important; flex: none !important;
+  border-radius: calc(999px * var(--s, 1)) !important;
+  padding: calc(12px * var(--s, 1)) calc(18px * var(--s, 1)) !important; gap: calc(8px * var(--s, 1)) !important;
+  justify-content: center !important;
+}
+.spay-web :is(a[href*="apps.apple"], a[href*="play.google"]):not([data-r="hdr-app"]):not([data-r="plan-cta"]) > svg { width: calc(16px * var(--s, 1)) !important; height: calc(16px * var(--s, 1)) !important; }
+.spay-web :is(a[href*="apps.apple"], a[href*="play.google"]):not([data-r="hdr-app"]):not([data-r="plan-cta"]) > span > span:first-child:not(:last-child) { display: none !important; }
+.spay-web :is(a[href*="apps.apple"], a[href*="play.google"]):not([data-r="hdr-app"]):not([data-r="plan-cta"]) > span > span:last-child { font-size: calc(13px * var(--s, 1)) !important; font-weight: 700 !important; letter-spacing: 0.2px !important; line-height: 1.2 !important; }
+/* desktop: the header button there is bigger (16px × 32px, 16px label; 13px × 20px, 14px up to 1400px) */
+@media (min-width: 1081px) {
+  .spay-web :is(a[href*="apps.apple"], a[href*="play.google"]):not([data-r="hdr-app"]):not([data-r="plan-cta"]):has(> svg) { padding: calc(16px * var(--s, 1)) calc(28px * var(--s, 1)) !important; gap: calc(10px * var(--s, 1)) !important; }
+  .spay-web :is(a[href*="apps.apple"], a[href*="play.google"]):not([data-r="hdr-app"]):not([data-r="plan-cta"]) > svg { width: calc(19px * var(--s, 1)) !important; height: calc(19px * var(--s, 1)) !important; }
+  .spay-web :is(a[href*="apps.apple"], a[href*="play.google"]):not([data-r="hdr-app"]):not([data-r="plan-cta"]) > span > span:last-child { font-size: calc(16px * var(--s, 1)) !important; }
+}
+@media (min-width: 1081px) and (max-width: 1400px) {
+  .spay-web :is(a[href*="apps.apple"], a[href*="play.google"]):not([data-r="hdr-app"]):not([data-r="plan-cta"]):has(> svg) { padding: calc(13px * var(--s, 1)) calc(20px * var(--s, 1)) !important; gap: calc(8px * var(--s, 1)) !important; }
+  .spay-web :is(a[href*="apps.apple"], a[href*="play.google"]):not([data-r="hdr-app"]):not([data-r="plan-cta"]) > svg { width: calc(17px * var(--s, 1)) !important; height: calc(17px * var(--s, 1)) !important; }
+  .spay-web :is(a[href*="apps.apple"], a[href*="play.google"]):not([data-r="hdr-app"]):not([data-r="plan-cta"]) > span > span:last-child { font-size: calc(14px * var(--s, 1)) !important; }
+}
+@media (max-width: 700px) {
+  .spay-web :is(div, p):has(> a[href*="apps.apple"]:not([data-r="hdr-app"]):not([data-r="plan-cta"])):has(> a[href*="play.google"]):not(footer *) { justify-content: center !important; }
+  .spay-web :is(a[href*="apps.apple"], a[href*="play.google"]):not([data-r="hdr-app"]):not([data-r="plan-cta"]):has(> svg) {
+    padding: calc(9px * var(--s, 1)) calc(14px * var(--s, 1)) !important; gap: calc(7px * var(--s, 1)) !important;
+  }
+}
+
+/*
+ * Blog covers: the CMS covers are 3:2 infographics (1620×1080) with text
+ * running close to every edge. The design's boxes were made for photos and
+ * cut that text off: 4:3 cards lost the sides ("rom Wallet", "o Coffee"),
+ * and the 16:8 article hero, drawn 16% taller than its box for a scroll
+ * drift, lost the title along its top. At 3:2, edge to edge, the whole cover
+ * shows (a 16:9 cover loses only a thin strip at each side); the drift has
+ * nothing left to move, so it stops. Doubled classes: the page's own
+ * stylesheet comes later and would win a tie.
+ */
+.spay-web .bl-ph.bl-ph,
+.spay-web .ar-ph.ar-ph,
+.spay-web .ar-hero.ar-hero { aspect-ratio: 3 / 2; }
+.spay-web .ar-hero.ar-hero > div { inset: 0; }

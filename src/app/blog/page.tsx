@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
-import BlogIndexView, { buildBlogIndexMetadata, parsePage } from '@/components/site/blog/BlogIndexView';
+import { buildBlogIndexMetadata, parsePage } from '@/lib/blog-meta';
+import { BlogIndexPage } from '@/components/web/blog/BlogPages';
 
-/** The English blog index. Each locale has the same wrapper under its folder. */
+/**
+ * The English blog index. The translated indexes (ar/blog, …) render the same
+ * component with their locale.
+ */
 export async function generateMetadata({
   searchParams,
 }: {
@@ -17,5 +21,5 @@ export default async function Page({
   searchParams: Promise<{ page?: string | string[] }>;
 }) {
   const { page } = await searchParams;
-  return <BlogIndexView locale="en" page={parsePage(page)} />;
+  return <BlogIndexPage page={parsePage(page)} />;
 }

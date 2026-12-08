@@ -3,13 +3,13 @@
  * see broken links / dead inbound URLs and create redirects. Never throws and
  * never blocks rendering — failures are swallowed.
  *
- * Called from the custom 404 page (server side), which reads the original path
- * from the `x-spay-original-path` header set by middleware.
+ * Called from /api/log-404/, which the 404 page hits from the browser once it
+ * is really shown (components/web/notfound/Log404).
  */
-import { CMS_API_URL } from './cms';
+import { CMS_API_URL, CMS_READ_ONLY } from './cms';
 
 export async function logMissingUrl(url: string): Promise<void> {
-  if (!url) return;
+  if (!url || CMS_READ_ONLY) return;
   try {
     await fetch(`${CMS_API_URL}/api/logs-404/record`, {
       method: 'POST',

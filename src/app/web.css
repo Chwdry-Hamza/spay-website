@@ -1,0 +1,193 @@
+/*
+ * SPay website — base layer for the design ported from spay-website/source.
+ *
+ * Load order (root layout): web-responsive.css → web.css → web-pseudo.css,
+ * then each page renders its own <style> (components/web/<page>/styles.ts).
+ * Everything is scoped under `.spay-web`, the wrapper WebShell renders, so the
+ * design's deliberately broad selectors (`footer`, `[style*="…"]`, `a`) cannot
+ * reach the pages that still use the old design.
+ */
+
+/* ── 1. Undo Tailwind's preflight inside the design ──────────────────────
+ * globals.css imports Tailwind, whose reset the design was never built on:
+ * the preview runs on browser defaults. Each rule below reverts exactly what
+ * preflight changes. (`all: revert` would be shorter but also drops SVG
+ * presentation attributes such as fill="none".)
+ *
+ * They live in Tailwind's own `base` layer, after preflight, and that is
+ * load-bearing: unlayered CSS beats every layer whatever its specificity, so
+ * unlayered reverts would also cancel the Tailwind utilities that CMS pieces
+ * rendered inside the design use (the FAQ accordion, post blocks). Inside the
+ * layer, `.spay-web` lifts them over preflight's bare element selectors, and
+ * all of the design's own (unlayered) rules still win over them. */
+@layer base {
+  .spay-web :where(*, ::before, ::after) { box-sizing: revert; margin: revert; padding: revert; border: revert; }
+  .spay-web :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; }
+  .spay-web :where(a) { color: revert; text-decoration: revert; }
+  .spay-web :where(ol, ul, menu) { list-style: revert; }
+  .spay-web :where(img, svg, video, canvas, audio, iframe, embed, object) { display: revert; vertical-align: revert; }
+  .spay-web :where(img, video) { max-width: revert; height: revert; }
+  .spay-web :where(button, input, select, optgroup, textarea) {
+    font: revert; letter-spacing: revert; color: revert; border-radius: revert;
+    background-color: revert; opacity: revert; appearance: revert;
+  }
+  .spay-web :where(::placeholder) { opacity: revert; color: revert; }
+  .spay-web :where(textarea) { resize: revert; }
+}
+
+.spay-web {
+  /* preflight puts line-height 1.5 on <html>; the design inherits `normal` */
+  line-height: normal;
+  /* globals.css colours <body>; the design's body is the browser default.
+     Only the Get-app dialog (outside the root element) inherits this. */
+  color: #000000;
+  tab-size: 8;
+  -webkit-tap-highlight-color: initial;
+  /* The design system's font token (fonts.css in the export). The face is
+     loaded by next/font in the root layout with the export's weights. */
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ── 2. Document rules every artboard repeats ───────────────────────── */
+html:has(.spay-web), html:has(.spay-web) body { margin: 0; padding: 0; background: #ffffff; }
+html:has(.spay-web) body { -webkit-font-smoothing: antialiased; }
+/* The root layout sets `scroll-smooth` on <html>; the design scrolls
+   instantly, and its snap animates window.scrollTo itself every frame. */
+html:has(.spay-web) { scroll-behavior: auto; }
+.spay-web a { color: #118EA3; text-decoration: none; }
+.spay-web a:hover { color: #0d7385; }
+@media (min-width: 1081px) { .spay-web footer { padding-bottom: 0 !important; } }
+@media (max-width: 1080px) { .spay-web [data-ct="word"] { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)) !important; } }
+@media (max-width: 760px) { .spay-web [data-ct="word"] { font-size: 30vw !important; } }
+/* The homepage artboard's reduced-motion rule, applied to every page: the
+   other artboards only honoured the setting in their scripts (snap, story,
+   world), so their CSS reveals still animated. */
+@media (prefers-reduced-motion: reduce) { .spay-web *, .spay-web *::before, .spay-web *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+
+/* ── 3. Pill nav → left sidebar above 1080px ────────────────────────────
+ * Homepage version (scaled by --s). The other artboards carry the same rules
+ * in plain px, from before the --s scale existed. */
+@media (min-width: 1081px) {
+  .spay-web [data-r="pillnav"] { left: calc(20px * var(--s, 1)) !important; top: 50% !important; bottom: auto !important; transform: translateY(-50%) !important; flex-direction: column !important; gap: calc(4px * var(--s, 1)) !important; padding: calc(10px * var(--s, 1)) calc(8px * var(--s, 1)) calc(12px * var(--s, 1)) !important; border-radius: calc(52px * var(--s, 1)) !important; max-width: none !important; width: calc(108px * var(--s, 1)) !important; }
+  .spay-web [data-r="pillnav"] > a:first-child { width: calc(72px * var(--s, 1)) !important; height: calc(72px * var(--s, 1)) !important; margin: 0 0 calc(8px * var(--s, 1)) !important; }
+  .spay-web [data-r="pillnav"] > a:first-child svg { width: calc(32px * var(--s, 1)); height: calc(32px * var(--s, 1)); }
+  .spay-web [data-r="pillnav"] > a:not(:first-child) { flex-direction: column !important; justify-content: center !important; gap: calc(7px * var(--s, 1)) !important; width: calc(90px * var(--s, 1)) !important; height: auto !important; padding: calc(12px * var(--s, 1)) calc(4px * var(--s, 1)) !important; border-radius: calc(24px * var(--s, 1)) !important; font-size: calc(15px * var(--s, 1)) !important; line-height: 1.2 !important; text-align: center !important; white-space: normal !important; }
+  .spay-web [data-r="pillnav"] .nav-ic { display: block !important; width: calc(30px * var(--s, 1)); height: calc(30px * var(--s, 1)); }
+  /* page gutters clear the sidebar; both spellings of the inline style, see
+     the note at the top of web-responsive.css */
+  .spay-web :is([style*="max-width: 1600px"], [style*="max-width: calc(1600px"], [style*="max-width:1600px"], [style*="max-width:calc(1600px"]) { padding-left: calc(156px * var(--s, 1)) !important; }
+}
+@media (max-width: 500px) {
+  .spay-web [data-r="pillnav"] > a:not(:first-child) { padding: 0 calc(8px * var(--s, 1)) !important; font-size: calc(13px * var(--s, 1)) !important; }
+  .spay-web [data-r="pillnav"] > a:first-child { width: calc(58px * var(--s, 1)) !important; height: calc(58px * var(--s, 1)) !important; margin: -10px 2px -10px -2px !important; }
+}
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 1080px) {
+  .spay-web [data-r="pillnav"] { bottom: 6px !important; transform: translateX(-50%) scale(0.78) !important; transform-origin: 50% 100% !important; }
+}
+
+/* ── Footer language list (chrome/LanguageSwitch) ───────────────────── */
+.spay-web .ft-lang { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.75); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #0b0f0e; }
+.spay-web .ft-lang ul { display: flex; flex-wrap: wrap; gap: 2px 14px; list-style: none; margin: 0; padding: 0; }
+.spay-web .ft-lang a { color: rgba(11,15,14,0.62); font-size: 14px; line-height: 1.6; }
+.spay-web .ft-lang a:hover { color: #118EA3; }
+.spay-web .ft-lang a.on { color: #0b0f0e; font-weight: 600; }
+.spay-web .ft-lang a[lang="ar"], .spay-web .ft-lang a[lang="ur"] { font-family: var(--font-arabic), sans-serif; }
+@media (max-width: 760px) { .spay-web .ft-lang { margin-inline-start: 0; border-radius: 18px; align-items: flex-start; } .spay-web .ft-lang svg { margin-top: 4px; flex: none; } }
+
+/* ── Arabic and Urdu ─────────────────────────────────────────────────
+   The layout stays left to right (WebShell sets dir="ltr" on the page root:
+   the animations and positions are built for it); the text inside each block
+   reads right to left and uses Noto Sans Arabic. */
+.spay-web[data-rtl] { --font-sans: var(--font-arabic), var(--font-inter), sans-serif; }
+/* Text blocks read right to left, and so does every box that directly holds
+   text: there, "start" is the right edge, so buttons, bullets and lists line
+   up under the text instead of staying on the left. Positions, transforms and
+   the section layout itself are physical and stay as designed. */
+.spay-web[data-rtl] :is(h1, h2, h3, h4, p, li, ul, ol, blockquote, figcaption, label, input, textarea),
+.spay-web[data-rtl] div:has(> :is(h1, h2, h3, h4, p, ul, ol)) { direction: rtl; }
+/* Noto Sans Arabic first (Inter's fallback face is Arial, which would catch
+   the Arabic letters). No negative tracking: it breaks the joins between
+   Arabic letters. */
+.spay-web[data-rtl] :is(h1, h2, h3, h4, p, li, blockquote, span, a, b, button, label, input, textarea) { font-family: var(--font-arabic), var(--font-inter), sans-serif; letter-spacing: 0 !important; }
+/* Arabic and Urdu run longer than English: one-line display headings wrap. */
+.spay-web[data-rtl] :is(h1, h2, h3) { white-space: normal !important; text-wrap: balance; }
+/* Email and phone: Latin only, in the design's Inter, never broken mid-word. */
+.spay-web[data-rtl] :is(a[href^="mailto:"], a[href^="tel:"]) b { font-family: var(--font-inter), sans-serif !important; letter-spacing: -0.03em !important; direction: ltr; unicode-bidi: isolate; text-align: right; word-break: normal; overflow-wrap: normal; }
+
+/* Arabic script stands taller than Latin: the design's tight display
+   line-heights (0.9–1) make wrapped headline lines collide. */
+.spay-web[data-rtl] :is(h1, h2) { line-height: 1.25 !important; }
+
+/* ── Header language dropdown (chrome/LangMenu) ─────────────────────── */
+.spay-web .lm { position: relative; margin-left: auto; flex: none; }
+.spay-web .lm-btn { display: inline-flex; align-items: center; gap: 8px; height: calc(52px * var(--s, 1)); padding: 0 calc(18px * var(--s, 1)); border-radius: 999px; border: 1px solid rgba(255,255,255,0.75); background: rgba(255,255,255,0.62); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #0b0f0e; font: 600 calc(15px * var(--s, 1))/1 var(--font-sans); cursor: pointer; box-shadow: 0 6px 20px rgba(15,30,50,0.08); transition: background .2s ease, box-shadow .2s ease; }
+.spay-web .lm-btn:hover, .spay-web .lm.open .lm-btn { background: rgba(255,255,255,0.9); box-shadow: 0 8px 26px rgba(15,30,50,0.14); }
+.spay-web .lm-btn:focus-visible, .spay-web .lm-list a:focus-visible { outline: 2px solid rgba(11,15,14,0.55); outline-offset: 2px; }
+.spay-web .lm-btn svg { color: #0b0f0e; flex: none; }
+.spay-web .lm-btn .lm-chev { color: #0b0f0e; opacity: .6; transition: transform .2s ease; }
+.spay-web .lm.open .lm-chev { transform: rotate(180deg); }
+.spay-web .lm-name[lang="ar"], .spay-web .lm-name[lang="ur"], .spay-web .lm-list a[lang="ar"], .spay-web .lm-list a[lang="ur"] { font-family: var(--font-arabic), sans-serif; }
+.spay-web .lm-pop { position: absolute; top: calc(100% + 10px); right: 0; z-index: 80; width: 240px; padding: 8px; box-sizing: border-box; border-radius: 24px; background: linear-gradient(160deg, rgba(255,255,255,0.62), rgba(255,255,255,0.38)); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); border: 1px solid rgba(255,255,255,0.7); box-shadow: 0 24px 60px rgba(15,30,50,0.18), inset 0 1px 0 rgba(255,255,255,0.85); transform-origin: top right; animation: lm-in .18s ease-out; }
+.spay-web .lm-pop[hidden] { display: none; }
+@keyframes lm-in { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
+.spay-web .lm-title { margin: 6px 12px 8px; font: 600 12px/1.2 var(--font-sans); letter-spacing: 1px; text-transform: uppercase; color: rgba(11,15,14,0.5); }
+.spay-web .lm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.spay-web .lm-list a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; color: #0b0f0e; font: 500 15px/1.3 var(--font-sans); text-decoration: none; }
+.spay-web .lm-list a:hover, .spay-web .lm-list a:focus-visible { background: rgba(255,255,255,0.55); color: #0b0f0e; }
+.spay-web .lm-list a[aria-current] { background: rgba(255,255,255,0.8); color: #0b0f0e; font-weight: 600; box-shadow: 0 2px 10px rgba(15,30,50,0.08), inset 0 1px 0 rgba(255,255,255,0.9); }
+@media (max-width: 1080px) {
+  .spay-web .lm-btn { height: auto; padding: calc(9px * var(--s, 1)) calc(12px * var(--s, 1)); font-size: calc(12px * var(--s, 1)); gap: 6px; }
+  .spay-web .lm-btn svg:first-child { width: 16px; height: 16px; }
+  .spay-web [data-r="hdr-app"] { margin-left: 0 !important; }
+}
+@media (prefers-reduced-motion: reduce) { .spay-web .lm-pop { animation: none; } }
+
+/* ── Cookie banner (components/CookieConsent) ─────────────────────────
+   Outside .spay-web (the root layout renders it), so its own scope. A glass
+   card bottom-right on desktop; above the floating pill nav below 1080px. */
+.scc { position: fixed; z-index: 2147483647; right: 24px; bottom: 24px; width: 420px; max-width: calc(100vw - 24px); box-sizing: border-box; padding: 22px; border-radius: 26px; background: rgba(255,255,255,0.9); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 24px 64px rgba(15,30,50,0.22), inset 0 1px 0 rgba(255,255,255,0.9); font-family: var(--font-inter), Inter, system-ui, sans-serif; color: #0b0f0e; animation: scc-in .45s cubic-bezier(.2,.8,.2,1) both; }
+html[dir="rtl"] .scc { font-family: var(--font-arabic), var(--font-inter), sans-serif; }
+.scc.out { animation: scc-out .25s ease-in both; }
+@keyframes scc-in { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes scc-out { to { opacity: 0; transform: translateY(16px) scale(.98); } }
+.scc-top { display: flex; gap: 14px; align-items: flex-start; }
+.scc-ic { flex: none; width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: rgba(17,142,163,0.12); color: #118EA3; }
+.scc-msg { margin: 0; font-size: 15px; line-height: 1.55; color: #33454a; }
+.scc-msg a { color: #118EA3; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.scc-msg a:hover { color: #0d7385; }
+.scc-btns { display: flex; gap: 10px; margin-top: 18px; }
+.scc-btns button { flex: 1; height: 48px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: background .2s ease, transform .15s ease; }
+.scc-btns button:active { transform: scale(.98); }
+.scc-btns button:focus-visible { outline: 2px solid #118EA3; outline-offset: 2px; }
+.scc-no { border: 1px solid rgba(11,15,14,0.12); background: rgba(11,15,14,0.04); color: #0b0f0e; }
+.scc-no:hover { background: rgba(11,15,14,0.09); }
+.scc-yes { border: 0; background: #118EA3; color: #ffffff; box-shadow: 0 8px 22px rgba(17,142,163,0.35); }
+.scc-yes:hover { background: #0d7385; }
+@media (max-width: 1080px) {
+  .scc { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(96px + env(safe-area-inset-bottom, 0px)); width: 520px; padding: 18px; border-radius: 22px; animation-name: scc-in-m; }
+  .scc.out { animation-name: scc-out-m; }
+  .scc-msg { font-size: 14px; }
+  .scc-btns { margin-top: 14px; }
+  .scc-btns button { height: 44px; font-size: 14px; }
+}
+@keyframes scc-in-m { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes scc-out-m { to { opacity: 0; transform: translate(-50%, 16px); } }
+@media (prefers-reduced-motion: reduce) { .scc, .scc.out { animation-duration: .01ms; } }
+/* About › Story: the Urdu/Arabic sentence is longer and the script taller, so
+   at the English size it outgrew the pinned screen and its heading was cut. */
+.spay-web[data-rtl] [data-sc="para"] { font-size: clamp(22px, 3vw, 58px) !important; line-height: 1.4 !important; max-width: 30ch !important; }
+.spay-web[data-rtl] [data-sc="head"] { font-size: clamp(30px, 6vw, 120px) !important; }
+/* Card page perk lists: the tick sits on the reading side. */
+.spay-web[data-rtl] :is(.vc-left, .ph-copy) li { padding-left: 0 !important; padding-right: calc(30px * var(--s, 1)) !important; }
+.spay-web[data-rtl] :is(.vc-left, .ph-copy) li::before { left: auto !important; right: 0 !important; }
+
+/* About "Life" (#life): its sticky column is exactly one screen tall and
+ * clips, so on a short window the heading's first line was cut off at the
+ * top (worst in Urdu/Arabic, which need ~1.25 line height). Size the heading
+ * and the cards by the window height as well as its width. */
+@media (min-width: 761px) {
+  .spay-web #life .lf-head h2 { font-size: clamp(28px, min(5vw, 8.4vh), calc(92px * var(--s, 1))); }
+  .spay-web[data-rtl] #life .lf-head h2 { font-size: clamp(26px, min(4.6vw, 7.2vh), calc(84px * var(--s, 1))) !important; }
+}
+.spay-web #life .lf-track { margin-top: clamp(18px, 3.5vh, calc(48px * var(--s, 1))); }
+@media (min-width: 761px) { .spay-web #life .lf-card { width: min(30vw, calc(460px * var(--s, 1)), 44vh); } }

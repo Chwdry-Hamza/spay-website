@@ -14,6 +14,16 @@ export const CMS_API_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
   'http://localhost:4000';
 
+/**
+ * CMS_READ_ONLY=1: only read from the CMS, never write to it. The site
+ * normally posts two things back: page registration (with the page's full
+ * English, which the CMS re-translates from) and 404 logging. A local copy
+ * pointed at the live CMS (`npm run dev:live`) must send neither: its
+ * unreleased copy would replace the live site's translation source.
+ * Production leaves this unset.
+ */
+export const CMS_READ_ONLY = process.env.CMS_READ_ONLY === '1';
+
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || 'https://spay.finance'
 ).replace(/\/$/, '');
@@ -523,6 +533,7 @@ export async function ensurePageRegistered(
    */
   strings?: readonly string[],
 ): Promise<void> {
+  if (CMS_READ_ONLY) return;
   const fingerprint = strings?.join('\u0000');
   const changed = fingerprint !== undefined && sentStrings.get(slug) !== fingerprint;
 

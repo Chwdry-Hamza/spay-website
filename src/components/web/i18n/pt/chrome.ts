@@ -1,0 +1,67 @@
+import type { WebDict } from "..";
+
+const chrome: WebDict["chrome"] = {
+  nav: {
+    home: "Início",
+    about: "Sobre",
+    card: "Cartão",
+    blog: "Blog",
+    contact: "Contato",
+    mainAria: "Principal",
+  },
+  header: {
+    logoAlt: "SPay",
+    getApp: "Baixar app",
+    openMenu: "Abrir menu",
+  },
+  stores: {
+    appStoreSmall: "Baixar na",
+    appStore: "App Store",
+    googlePlaySmall: "Disponível no",
+    googlePlay: "Google Play",
+  },
+  ctaBand: {
+    aria: "Baixe o app SPay",
+    titleA: "Pronto para comprar",
+    titleB: "com cripto?",
+    lead: "Mercado, passagens, assinaturas ou aquele tênis novo. Pague tudo com SPay, onde a Visa for aceita.",
+  },
+  footer: {
+    product: "Produto",
+    usdVisaCard: "Cartão Visa em USD",
+    plansPricing: "Planos e preços",
+    learn: "Aprenda",
+    blog: "Blog",
+    cardGuides: "Guias de cartões cripto",
+    walletGuides: "Guias de carteiras cripto",
+    walletWithCard: "Carteira com cartão",
+    spendingUae: "Como gastar cripto nos Emirados",
+    company: "Empresa",
+    aboutSpay: "Sobre o SPay",
+    contact: "Contato",
+    legal: "Jurídico",
+    cardTerms: "Termos do cartão",
+    privacyPolicy: "Política de privacidade",
+    eSignConsent: "Consentimento de assinatura eletrônica",
+    prohibitedActivities: "Atividades proibidas",
+    follow: "Siga o SPay",
+    instagramAria: "SPay no Instagram",
+    facebookAria: "SPay no Facebook",
+    xAria: "SPay no X",
+    tiktokAria: "SPay no TikTok",
+    copyright: "© 2026 SPay. Todos os direitos reservados.",
+    issuer: "Cartão emitido pelo Third National sob licença da Visa. Visa é marca registrada da Visa International Service Association.",
+    language: "Idioma",
+  },
+  getApp: {
+    close: "Fechar",
+    title: "Baixe o app SPay",
+    lead: "Escaneie com a câmera do celular",
+    appleQrAria: "QR code do SPay na App Store",
+    appleCaption: "iPhone · App Store",
+    playQrAria: "QR code do SPay no Google Play",
+    playCaption: "Android · Google Play",
+  },
+};
+
+export default chrome;

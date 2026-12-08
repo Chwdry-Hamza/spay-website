@@ -1,5 +1,6 @@
 import { buildAnalyticsBootstrap } from '@/lib/analytics';
 import ConsentUpdater from './ConsentUpdater';
+import InlineScript from '@/components/InlineScript';
 
 /**
  * Google Consent Mode v2 loader for GA4 + GTM — rendered ONCE from the root
@@ -55,12 +56,12 @@ export default function ConsentedAnalytics({
       )}
 
       {/* Consent + dataLayer seed + gtm.start + GA4 config. Rendered from the
-          layout, which never re-renders on client navigation, so this inline
-          script is emitted once in the server HTML and never re-created on the
-          client — no React 19 "script tag in a component" warning. It runs
-          during HTML parse, before the async libraries execute, so the consent
-          default and gtm.start are queued first. */}
-      <script dangerouslySetInnerHTML={{ __html: init }} />
+          layout, and through InlineScript, so it exists in the server HTML
+          only and React never re-creates it in the browser (no React 19
+          "script tag in a component" warning, even on the dev 404 page). It
+          runs during HTML parse, before the async libraries execute, so the
+          consent default and gtm.start are queued first. */}
+      <InlineScript code={init} />
 
       {/* GTM <noscript> fallback. */}
       {gtm && (

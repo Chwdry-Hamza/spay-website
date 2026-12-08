@@ -1,11 +1,8 @@
 /**
  * The design's colour tokens.
  *
- * The ported pages (components/site/**) spell their colours inline, exactly as
- * the design export did, so that app/spay-site.css can keep matching on the
- * style text. This module is for everything AROUND those pages — the blog,
- * search and legal templates — which carry the same design but were not part
- * of the export, so they have no literal markup to stay faithful to.
+ * Used by the pieces outside the design pages (cookie banner, legal
+ * sections), which share the design's palette.
  */
 export const SITE = {
   /** Headings and high-contrast text. */
