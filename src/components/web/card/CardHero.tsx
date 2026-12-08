@@ -16,7 +16,7 @@ export default function CardHero({ t }: { t: WebDict["card"]["hero"] }) {
           </h1>
         </div>
         <div className="ah-media" data-ah="media">
-          <div className="ah-img" data-ah="img" style={{ backgroundImage: "url('/assets/card-hero-hd.jpg')", backgroundPosition: "52% 58%" }}></div>
+          <div className="ah-img" data-ah="img" style={{ backgroundImage: "url('/assets/card-hero-hd.webp')", backgroundPosition: "52% 58%" }}></div>
           <div className="ah-shade" data-ah="shade"></div>
           <div className="ah-over" data-ah="over">
             <h2>{t.overTitleA}<br />{t.overTitleB}</h2>

@@ -34,7 +34,7 @@ export default function AppCard({ t, locale }: { t: WebDict["home"]["appCard"]; 
                       </svg>
                     </span>
                   </div>
-                  <img src="/assets/app-mycard.jpg" alt="" style={{ display: "block", width: "100%", height: "auto", flex: "none" }} />
+                  <img src="/assets/app-mycard.webp" alt="" style={{ display: "block", width: "100%", height: "auto", flex: "none" }} />
                   <div style={{ flex: "1", position: "relative" }}>
                     <span aria-hidden="true" style={{ position: "absolute", left: "50%", bottom: "22%", width: "34%", height: "calc(4px * var(--s, 1))", marginLeft: "-17%", borderRadius: "calc(4px * var(--s, 1))", background: "#0e1512", opacity: "0.85" }}></span>
                   </div>
@@ -57,7 +57,7 @@ export default function AppCard({ t, locale }: { t: WebDict["home"]["appCard"]; 
             <div data-cs="stage" style={{ position: "relative", marginTop: "clamp(calc(28px * var(--s, 1)), 5vh, calc(64px * var(--s, 1)))", width: "min(calc(540px * var(--s, 1)), 84vw, 62vh)", aspectRatio: "1280/816", perspective: "calc(1100px * var(--s, 1))" }}>
               <div data-cs="shadow" aria-hidden="true" style={{ position: "absolute", left: "8%", right: "8%", bottom: "-10%", height: "22%", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(60,45,20,0.32), rgba(60,45,20,0))", filter: "blur(8px)", opacity: "0" }}></div>
               <div data-cs="card" style={{ position: "absolute", inset: "0", borderRadius: "4.8%/7.6%", overflow: "hidden", isolation: "isolate", WebkitMaskImage: "-webkit-radial-gradient(white, black)", background: "#2d9793", boxShadow: "0 30px 60px rgba(60,45,20,0.18)", opacity: "0", willChange: "transform, opacity" }}>
-                <img src="/assets/card-physical-full.jpg" alt={t.cardAlt} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
+                <img src="/assets/card-physical-full.webp" alt={t.cardAlt} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
                 <div data-cs="shine" aria-hidden="true" style={{ position: "absolute", inset: "-40%", background: "linear-gradient(115deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.38) 50%, rgba(255,255,255,0) 60%)", transform: "translateX(-60%)", pointerEvents: "none", mixBlendMode: "screen" }}></div>
               </div>
             </div>

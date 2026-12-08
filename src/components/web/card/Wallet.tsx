@@ -17,13 +17,13 @@ export default function Wallet({ t }: { t: WebDict["card"]["wallet"] }) {
           <div className="wl-pics">
             <figure className="wl-fig" data-wl="fig">
               <div className="wl-ph">
-                <div data-wl="img" style={{ backgroundImage: "url('/assets/one-tap.jpg')" }}></div>
+                <div data-wl="img" style={{ backgroundImage: "url('/assets/one-tap.webp')" }}></div>
               </div>
               <figcaption>{t.captions[0]}</figcaption>
             </figure>
             <figure className="wl-fig" data-wl="fig">
               <div className="wl-ph">
-                <div data-wl="img" style={{ backgroundImage: "url('/assets/tap-spay.jpg')" }}></div>
+                <div data-wl="img" style={{ backgroundImage: "url('/assets/tap-spay.webp')" }}></div>
               </div>
               <figcaption>{t.captions[1]}</figcaption>
             </figure>

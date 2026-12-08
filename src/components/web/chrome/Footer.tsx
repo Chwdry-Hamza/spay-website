@@ -107,7 +107,7 @@ export default function Footer({
         </nav>
       </div>
       <div aria-hidden="true" style={{ height: "clamp(calc(70px * var(--s, 1)), 7vw, calc(130px * var(--s, 1)))" }}></div>
-      <div data-ft="scene" aria-hidden="true" style={{ position: "absolute", zIndex: "0", left: "0", right: "0", top: "-8%", bottom: "0", backgroundImage: "url('/assets/footer-sky.jpg')", backgroundSize: "cover", backgroundPosition: "center bottom", willChange: "transform" }}></div>
+      <div data-ft="scene" aria-hidden="true" style={{ position: "absolute", zIndex: "0", left: "0", right: "0", top: "-8%", bottom: "0", backgroundImage: "url('/assets/footer-sky.webp')", backgroundSize: "cover", backgroundPosition: "center bottom", willChange: "transform" }}></div>
       <div aria-hidden="true" style={{ position: "absolute", zIndex: "1", left: "0", right: "0", bottom: "0", height: "30%", background: "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.34) 100%)", pointerEvents: "none" }}></div>
       <div aria-hidden="true" style={{ position: "absolute", zIndex: "1", left: "0", right: "0", top: "0", height: "75%", background: "linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.28) 60%, rgba(255,255,255,0) 100%)", pointerEvents: "none" }}></div>
       <div style={{ position: "relative", zIndex: "3", maxWidth: "calc(1600px * var(--s, 1))", margin: "0 auto", padding: "0 calc(72px * var(--s, 1)) calc(26px * var(--s, 1))", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "calc(18px * var(--s, 1))" }}>

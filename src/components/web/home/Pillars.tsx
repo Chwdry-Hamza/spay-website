@@ -21,7 +21,7 @@ export default function Pillars({ t, locale }: { t: WebDict["home"]["pillars"]; 
       <div className="px-wrap">
         <div className="px-row" data-px="row">
           <div className="px-panel" data-px="panel" data-open="1" role="button" tabIndex={0} aria-expanded="true" aria-label={t.panels[0].name}>
-            <div className="px-img" role="img" aria-label={t.panels[0].imageLabel} style={{ backgroundImage: "url('/assets/px-send.jpg')" }}></div>
+            <div className="px-img" role="img" aria-label={t.panels[0].imageLabel} style={{ backgroundImage: "url('/assets/px-send.webp')" }}></div>
             <div className="px-shade" aria-hidden="true"></div>
             <div className="px-label">{t.panels[0].label}</div>
             <div className="px-info">
@@ -35,7 +35,7 @@ export default function Pillars({ t, locale }: { t: WebDict["home"]["pillars"]; 
             </div>
           </div>
           <div className="px-panel" data-px="panel" data-open="0" role="button" tabIndex={0} aria-expanded="false" aria-label={t.panels[1].name}>
-            <div className="px-img" role="img" aria-label={t.panels[1].imageLabel} style={{ backgroundImage: "url('/assets/px-hold.jpg')" }}></div>
+            <div className="px-img" role="img" aria-label={t.panels[1].imageLabel} style={{ backgroundImage: "url('/assets/px-hold.webp')" }}></div>
             <div className="px-shade" aria-hidden="true"></div>
             <div className="px-label">{t.panels[1].label}</div>
             <div className="px-info">
@@ -49,7 +49,7 @@ export default function Pillars({ t, locale }: { t: WebDict["home"]["pillars"]; 
             </div>
           </div>
           <div className="px-panel" data-px="panel" data-open="0" role="button" tabIndex={0} aria-expanded="false" aria-label={t.panels[2].name}>
-            <div className="px-img" role="img" aria-label={t.panels[2].imageLabel} style={{ backgroundImage: "url('/assets/px-spend.jpg')", backgroundPosition: "62% center" }}></div>
+            <div className="px-img" role="img" aria-label={t.panels[2].imageLabel} style={{ backgroundImage: "url('/assets/px-spend.webp')", backgroundPosition: "62% center" }}></div>
             <div className="px-shade" aria-hidden="true"></div>
             <div className="px-label">{t.panels[2].label}</div>
             <div className="px-info">

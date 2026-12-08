@@ -7,7 +7,7 @@ export default function ContactApp({ t }: { t: WebDict["contact"]["app"] }) {
       <div style={{ position: "sticky", top: "0", height: "100svh", overflow: "hidden", display: "flex", alignItems: "center" }}>
         <div className="ct-wrap ct-app">
           <div className="ct-app-ph" data-cs="card">
-            <div data-cs="img" style={{ backgroundImage: "url('/assets/ct-chat.jpg')" }}></div>
+            <div data-cs="img" style={{ backgroundImage: "url('/assets/ct-chat.webp')" }}></div>
           </div>
           <div>
             <h2 className="ct-h2" data-cs="rv">{t.title}</h2>

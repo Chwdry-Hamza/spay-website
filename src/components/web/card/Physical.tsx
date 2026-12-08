@@ -8,7 +8,7 @@ export default function Physical({ t, fee }: { t: WebDict["card"]["physical"]; f
         <div className="ph-panel" data-ph="panel">
           <div className="ph-wrap">
             <div className="ph-media">
-              <img className="ph-img" data-ph="card" src="/assets/card-physical-cut.png" alt={t.imgAlt} />
+              <img className="ph-img" data-ph="card" src="/assets/card-physical-cut.webp" alt={t.imgAlt} />
               <div className="ph-shadow" aria-hidden="true"></div>
             </div>
             <div className="ph-copy">

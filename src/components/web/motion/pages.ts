@@ -283,7 +283,7 @@ export function initWorld(): Cleanup | void {
     still = 0; last = 0; kick();
   };
   atlas.onload = () => { ready = true; draw(); };
-  atlas.src = "/assets/flags-atlas.png";
+  atlas.src = "/assets/flags-atlas.webp";
   const start = () => {
     sec.classList.add("wd-in"); clock = 0; burst();
     if (reduce) { cancelAnimationFrame(raf); raf = 0; while (pending.length) balls.push(pending.shift()!.b); for (let i = 0; i < 360; i++) step(1 / 60); draw(); }

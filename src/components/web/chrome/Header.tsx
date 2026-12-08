@@ -30,7 +30,7 @@ export default function Header({
       <div style={{ maxWidth: "calc(1600px * var(--s, 1))", margin: "0 auto", padding: "calc(26px * var(--s, 1)) calc(72px * var(--s, 1)) calc(22px * var(--s, 1))" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "calc(24px * var(--s, 1))", flexWrap: "wrap" }}>
           <HereLink here={active === "home"} href={lhref(locale, "/")} style={{ display: "flex", alignItems: "center" }}>
-            <img src="/assets/spay-logo-hd.png" alt={t.logoAlt} style={{ height: "calc(62px * var(--s, 1))", width: "auto", display: "block" }} />
+            <img src="/assets/spay-logo-hd.webp" alt={t.logoAlt} style={{ height: "calc(62px * var(--s, 1))", width: "auto", display: "block" }} />
           </HereLink>
           <LangMenu locale={locale} label={language} />
           <div data-r="hdr-cta" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "calc(14px * var(--s, 1))" }}>

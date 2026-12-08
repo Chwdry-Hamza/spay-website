@@ -13,7 +13,7 @@ export default function Values({ t }: { t: WebDict["about"]["values"] }) {
               <p style={{ color: "#0e1512", opacity: ".82" }}>{t.items[0].body}</p>
             </div>
             <div className="vl-img">
-              <div data-vl="img" style={{ backgroundImage: "url('/assets/ab-shopper.jpg')", backgroundPosition: "center 62%" }}></div>
+              <div data-vl="img" style={{ backgroundImage: "url('/assets/ab-shopper.webp')", backgroundPosition: "center 62%" }}></div>
             </div>
           </div>
         </div>
@@ -24,7 +24,7 @@ export default function Values({ t }: { t: WebDict["about"]["values"] }) {
               <p style={{ color: "#ffffff", opacity: ".82" }}>{t.items[1].body}</p>
             </div>
             <div className="vl-img">
-              <div data-vl="img" style={{ backgroundImage: "url('/assets/px-hold.jpg')" }}></div>
+              <div data-vl="img" style={{ backgroundImage: "url('/assets/px-hold.webp')" }}></div>
             </div>
           </div>
         </div>
@@ -35,7 +35,7 @@ export default function Values({ t }: { t: WebDict["about"]["values"] }) {
               <p style={{ color: "#ffffff", opacity: ".82" }}>{t.items[2].body}</p>
             </div>
             <div className="vl-img">
-              <div data-vl="img" style={{ backgroundImage: "url('/assets/ab-street.jpg')" }}></div>
+              <div data-vl="img" style={{ backgroundImage: "url('/assets/ab-street.webp')" }}></div>
             </div>
           </div>
         </div>
@@ -46,7 +46,7 @@ export default function Values({ t }: { t: WebDict["about"]["values"] }) {
               <p style={{ color: "#0e1512", opacity: ".82" }}>{t.items[3].body}</p>
             </div>
             <div className="vl-img">
-              <div data-vl="img" style={{ backgroundImage: "url('/assets/ab-cart.jpg')" }}></div>
+              <div data-vl="img" style={{ backgroundImage: "url('/assets/ab-cart.webp')" }}></div>
             </div>
           </div>
         </div>

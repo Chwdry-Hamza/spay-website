@@ -11,7 +11,7 @@ export default function Life({ t }: { t: WebDict["about"]["life"] }) {
         <div className="lf-track" data-lf="track">
           <div className="lf-card" data-lf="card">
             <div className="lf-img">
-              <div data-lf="img" style={{ backgroundImage: "url('/assets/one-tap.jpg')" }}></div>
+              <div data-lf="img" style={{ backgroundImage: "url('/assets/one-tap.webp')" }}></div>
             </div>
             <div className="lf-cap" data-lf="cap">
               <h3>{t.items[0].title}</h3>
@@ -20,7 +20,7 @@ export default function Life({ t }: { t: WebDict["about"]["life"] }) {
           </div>
           <div className="lf-card" data-lf="card">
             <div className="lf-img">
-              <div data-lf="img" style={{ backgroundImage: "url('/assets/lf-style.jpg')", backgroundPosition: "58% center" }}></div>
+              <div data-lf="img" style={{ backgroundImage: "url('/assets/lf-style.webp')", backgroundPosition: "58% center" }}></div>
             </div>
             <div className="lf-cap" data-lf="cap">
               <h3>{t.items[1].title}</h3>
@@ -29,7 +29,7 @@ export default function Life({ t }: { t: WebDict["about"]["life"] }) {
           </div>
           <div className="lf-card" data-lf="card">
             <div className="lf-img">
-              <div data-lf="img" style={{ backgroundImage: "url('/assets/lf-essentials.jpg')", backgroundPosition: "50% center" }}></div>
+              <div data-lf="img" style={{ backgroundImage: "url('/assets/lf-essentials.webp')", backgroundPosition: "50% center" }}></div>
             </div>
             <div className="lf-cap" data-lf="cap">
               <h3>{t.items[2].title}</h3>
@@ -38,7 +38,7 @@ export default function Life({ t }: { t: WebDict["about"]["life"] }) {
           </div>
           <div className="lf-card" data-lf="card">
             <div className="lf-img">
-              <div data-lf="img" style={{ backgroundImage: "url('/assets/tap-spay.jpg')" }}></div>
+              <div data-lf="img" style={{ backgroundImage: "url('/assets/tap-spay.webp')" }}></div>
             </div>
             <div className="lf-cap" data-lf="cap">
               <h3>{t.items[3].title}</h3>
@@ -47,7 +47,7 @@ export default function Life({ t }: { t: WebDict["about"]["life"] }) {
           </div>
           <div className="lf-card" data-lf="card">
             <div className="lf-img">
-              <div data-lf="img" style={{ backgroundImage: "url('/assets/lf-groceries.jpg')", backgroundPosition: "60% center" }}></div>
+              <div data-lf="img" style={{ backgroundImage: "url('/assets/lf-groceries.webp')", backgroundPosition: "60% center" }}></div>
             </div>
             <div className="lf-cap" data-lf="cap">
               <h3>{t.items[4].title}</h3>

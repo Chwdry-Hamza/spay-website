@@ -16,7 +16,7 @@ export default function ContactHero({ t }: { t: WebDict["contact"]["hero"] }) {
           </h1>
         </div>
         <div className="ah-media" data-ah="media">
-          <div className="ah-img" data-ah="img" style={{ backgroundImage: "url('/assets/ct-hands.jpg')", backgroundPosition: "center 52%" }}></div>
+          <div className="ah-img" data-ah="img" style={{ backgroundImage: "url('/assets/ct-hands.webp')", backgroundPosition: "center 52%" }}></div>
           <div className="ah-shade" data-ah="shade"></div>
           <div className="ah-over" data-ah="over">
             <h2>{t.overTitleA}<br />{t.overTitleB}</h2>

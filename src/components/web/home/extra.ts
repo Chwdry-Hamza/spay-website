@@ -129,7 +129,7 @@ const vcVideo = `
     --vc-w: min(108.696cqw, 213.333cqh); /* inside 92% wide → window; 90% tall × 1.92 → window */
     position: absolute; left: 50%; bottom: calc(var(--vc-w) * -0.026042); transform: translateX(-50%);
     width: var(--vc-w); height: auto; aspect-ratio: 1920 / 1000; max-width: none;
-    object-fit: cover; background: url("/assets/vc-anim-first.jpg") center / cover no-repeat;
+    object-fit: cover; background: url("/assets/vc-anim-first.webp") center / cover no-repeat;
     --vc-fx: linear-gradient(to right, transparent 4%, #000 8%, #000 92%, transparent 96%);
     --vc-fy: linear-gradient(to bottom, transparent 5%, #000 11%);
     -webkit-mask-image: var(--vc-fx), var(--vc-fy); -webkit-mask-composite: source-in;
@@ -142,7 +142,7 @@ const vcVideo = `
       --vc-fy: linear-gradient(to bottom, transparent 5%, #000 24%, #000 80%, transparent 96%);
     }
   }
-  @media (prefers-reduced-motion: reduce) { .spay-web [data-vc="video"] { background-image: url("/assets/vc-anim-last.jpg"); } }
+  @media (prefers-reduced-motion: reduce) { .spay-web [data-vc="video"] { background-image: url("/assets/vc-anim-last.webp"); } }
 `;
 
 /*

@@ -10,7 +10,7 @@ export default function ContactDirect({ t }: { t: WebDict["contact"]["direct"] }
           <div className="ct-cards">
             <a className="ct-card" data-cs="card" href="mailto:support@spay.finance">
               <div className="ct-ph">
-                <div data-cs="img" style={{ backgroundImage: "url('/assets/ct-mail.jpg')" }}></div>
+                <div data-cs="img" style={{ backgroundImage: "url('/assets/ct-mail.webp')" }}></div>
               </div>
               <div className="ct-cbody">
                 <span className="ct-lbl">{t.email.label}</span>
@@ -21,7 +21,7 @@ export default function ContactDirect({ t }: { t: WebDict["contact"]["direct"] }
             {" "}
             <a className="ct-card" data-cs="card" href="tel:+971559476972">
               <div className="ct-ph">
-                <div data-cs="img" style={{ backgroundImage: "url('/assets/ct-call.jpg')" }}></div>
+                <div data-cs="img" style={{ backgroundImage: "url('/assets/ct-call.webp')" }}></div>
               </div>
               <div className="ct-cbody">
                 <span className="ct-lbl">{t.phone.label}</span>
@@ -31,7 +31,7 @@ export default function ContactDirect({ t }: { t: WebDict["contact"]["direct"] }
             </a>
             <div className="ct-card ct-hours" data-cs="card">
               <div className="ct-ph">
-                <div data-cs="img" style={{ backgroundImage: "url('/assets/ct-hours-wide.jpg')", backgroundPosition: "center 40%" }}></div>
+                <div data-cs="img" style={{ backgroundImage: "url('/assets/ct-hours-wide.webp')", backgroundPosition: "center 40%" }}></div>
               </div>
               <div className="ct-cbody">
                 <span className="ct-lbl">{t.hours.label}</span>

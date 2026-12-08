@@ -23,7 +23,7 @@ export default function VcSignature({ t, fee }: { t: WebDict["card"]["signature"
           <div className="vc-right">
             <div className="vc-persp">
               <div className="vc-tilt" data-vc="tilt">
-                <img className="vc-img" src="/assets/vcard-signature.jpg" alt={t.imgAlt} />
+                <img className="vc-img" src="/assets/vcard-signature.webp" alt={t.imgAlt} />
               </div>
             </div>
             <div className="vc-shadow" data-vc="shadow" aria-hidden="true"></div>

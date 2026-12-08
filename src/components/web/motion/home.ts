@@ -198,6 +198,16 @@ export function initHero(): Cleanup | void {
     paint(cur); hdr(); dimPaint();
   };
   onResize();
+  // The card is rendered invisible (home/Hero.tsx) so that its unplaced
+  // state never shows; now that layout() has put it on the hand, show it.
+  if (card.style.opacity === "0") {
+    const reducedHero = !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reducedHero) {
+      card.style.transition = "opacity .45s ease";
+      card.addEventListener("transitionend", () => { card.style.transition = ""; }, { once: true });
+    }
+    requestAnimationFrame(() => { card.style.opacity = "1"; });
+  }
   window.addEventListener("scroll", onScroll, SCROLL_OPTS);
   window.addEventListener("resize", onResize);
   let ro: ResizeObserver | null = null;
@@ -369,7 +379,7 @@ export function initCardSec(): Cleanup | void {
  * The design animated three 3D cards dropping into a phone, a halo and the
  * phone's screen on every frame (t = 0 … 6.6s from the moment the section is
  * 30% in view). That is now a pre-rendered video of exactly that timeline
- * (public/assets/vc-anim.mp4, recorded frame by frame from the original code
+ * (public/assets/vc-anim-2.mp4, recorded frame by frame from the original code
  * at 60fps on a 1920×1000 desktop), started at the same moment. The same file
  * serves every screen (the user's choice; home/extra.ts sizes it), is loaded
  * once the section is near, and plays once; scrolling back above the section
@@ -392,27 +402,51 @@ export function initVirtual(): Cleanup | void {
   const cover = document.getElementById("pillars");
   const covered = () => !!cover && cover.getBoundingClientRect().top <= 0;
   const reduced = !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let loaded = false, done = false;
+  // The video (public/assets/vc-anim-2.mp4: 1920×1000, 60fps, 1.2 MB; the
+  // first cut was 2400×1250 and 6 MB) is fetched whole before it may play:
+  // streamed from the host it stalled mid-animation on slower connections and
+  // dropped frames while it decoded. Until it is in memory the element shows
+  // its first frame (its CSS background) and the timeline waits for it.
+  let loaded = false, ready = false, done = false, blobUrl = "";
+  let aborter: AbortController | null = null;
+  const SRC = "/assets/vc-anim-2.mp4";
+  const onReady = () => { ready = true; paint(); };
   const load = () => {
     if (!video || reduced || loaded) return;
     loaded = true;
     video.preload = "auto";
-    video.src = "/assets/vc-anim.mp4";
+    video.addEventListener("canplaythrough", onReady, { once: true });
+    const direct = () => { if (!video.src) video.src = SRC; };
+    if (typeof fetch !== "function" || typeof URL.createObjectURL !== "function") { direct(); return; }
+    aborter = typeof AbortController === "function" ? new AbortController() : null;
+    fetch(SRC, aborter ? { signal: aborter.signal } : undefined)
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.blob(); })
+      .then((b) => { blobUrl = URL.createObjectURL(b); video.src = blobUrl; })
+      .catch((e) => { if (!(e && e.name === "AbortError")) direct(); });
   };
-  // Once the video has played out, or #pillars has replaced it on screen, the <video> is
-  // swapped for a plain <div> showing a still of its last frame (it carries
-  // data-vc="video" too, so the same CSS sizes and masks it). A <video> that
-  // comes back into view after being covered by #pillars cost a 50-100ms
-  // frame on the way back up (resuming, or even just showing its frame
-  // again, also with its source dropped): the "lag" when scrolling up out of
-  // #pillars. Scrolling back above the section (the reset below) puts the
-  // video back, rewound, for the next entrance.
+  // Once #pillars has covered the section, the <video> is swapped for a plain
+  // <div> showing a still of its last frame (it carries data-vc="video" too,
+  // so the same CSS sizes and masks it). A <video> that comes back into view
+  // after being covered by #pillars cost a 50-100ms frame on the way back up:
+  // the "lag" when scrolling up out of #pillars. The swap happens only while
+  // the section is covered (never in view, where it blinked) and only once
+  // the still has been decoded. When the video ends it simply stays paused on
+  // its last frame. Scrolling back above the section (the reset below) puts
+  // the video back, rewound, for the next entrance.
+  const STILL = "/assets/vc-anim-last.webp";
   const still = document.createElement("div");
   still.dataset.vc = "video";
   still.setAttribute("aria-hidden", "true");
-  still.style.backgroundImage = 'url("/assets/vc-anim-last.jpg")';
+  still.style.backgroundImage = 'url("' + STILL + '")';
+  let stillReady = false;
+  if (!reduced && typeof Image === "function") {
+    const im = new Image();
+    im.src = STILL;
+    const ok = () => { stillReady = true; };
+    if (typeof im.decode === "function") im.decode().then(ok, ok); else im.onload = ok;
+  }
   const finish = () => {
-    if (!video || done || !loaded) return;
+    if (!video || done || !loaded || !stillReady) return;
     done = true;
     video.pause();
     video.replaceWith(still);
@@ -422,8 +456,6 @@ export function initVirtual(): Cleanup | void {
     done = false;
     still.replaceWith(video);
   };
-  const onEnded = () => finish();
-  if (video) video.addEventListener("ended", onEnded);
   let dcur = 0;
   let raf = 0, last = 0, en = 0, start = -1;
   const enter = () => { const r = sec.getBoundingClientRect(); const H = window.innerHeight || 800; return clamp((H - r.top) / H, 0, 1); };
@@ -433,7 +465,7 @@ export function initVirtual(): Cleanup | void {
   const sync = () => {
     if (!video || !loaded || done) return;
     if (start < 0) { if (!video.paused) video.pause(); if (video.currentTime !== 0 && video.readyState > 0) video.currentTime = 0; return; }
-    if (video.paused && !video.ended) video.play().catch(() => {});
+    if (ready && video.paused && !video.ended) video.play().catch(() => {});
   };
   const paint = () => {
     const e = eo(en);
@@ -486,7 +518,9 @@ export function initVirtual(): Cleanup | void {
     window.removeEventListener("scroll", kick, true);
     window.removeEventListener("resize", onResize);
     if (raf) cancelAnimationFrame(raf);
-    if (video) { video.pause(); video.removeEventListener("ended", onEnded); if (done) still.replaceWith(video); }
+    if (aborter) aborter.abort();
+    if (video) { video.pause(); video.removeEventListener("canplaythrough", onReady); if (done) still.replaceWith(video); }
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
   };
 }
 

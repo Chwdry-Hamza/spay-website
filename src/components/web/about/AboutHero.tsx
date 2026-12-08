@@ -16,7 +16,7 @@ export default function AboutHero({ t }: { t: WebDict["about"]["hero"] }) {
           </h1>
         </div>
         <div className="ah-media" data-ah="media">
-          <div className="ah-img" data-ah="img" style={{ backgroundImage: "url('/assets/about-hero.jpg')" }}></div>
+          <div className="ah-img" data-ah="img" style={{ backgroundImage: "url('/assets/about-hero.webp')" }}></div>
           <div className="ah-shade" data-ah="shade"></div>
           <div className="ah-over" data-ah="over">
             <h2>{t.overTitleA}<br />{t.overTitleB}</h2>
